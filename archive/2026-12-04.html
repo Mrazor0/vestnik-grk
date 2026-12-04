@@ -1,0 +1,492 @@
+<title>Вестник ГрК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">4 декабря 2026, 10:05 &middot; окно поиска с 1 декабря 2026</div>
+<div class="rule"></div>
+<div class="stats">
+<div><div class="stat-num">387</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">3</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">9</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow">
+<div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
+<div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
+</section>
+<section class="group is-federal">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">3</span></div>
+<div class="cards"><article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_550385/">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Согласование проектной документации на проведение работ по сохранению объекта культурного наследия (памятника истории и культуры) народов Российской Федерации&quot; (утв. Минкультуры России 30.09.2026)</a></h3>
+  <p class="card-annotation">Согласование проектной документации на проведение работ по сохранению объекта культурного наследия: утвержден перечень НПА, содержащих обязательные требования Перечень содержит в том числе: гиперссылки на тексты нормативных правовых актов на официальном интернет-портале правовой информации; реквизиты структурных единиц нормативных правовых актов, содержащих обязательные требования; категории лиц, обязанных соблюдать обязательные требования; виды экономической деятельности лиц, обязанных соблюдать обязательные требования, в соответствии с ОКВЭД; реквизиты структурных единиц нормативного правового акта, предусматривающих установление административной ответственности за несоблюдение обязательного требования.</p>
+  <div class="card-meta"><span class="kind">документ</span> · Российская Федерация · от 3.12.26</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_550496/">О проведении на территории Московской области эксперимента в сфере строительства, реконструкции жилых домов, садовых домов и хозяйственных построек и внесении изменений в статью 29.1 Федерального закона</a></h3>
+  <p class="card-annotation">С 1 марта 2027 года по 1 марта 2030 года в Московской области будет проводиться эксперимент по проверке соблюдения градостроительных регламентов при строительстве и реконструкции жилых домов, садовых домов и хозяйственных построек Согласно подписанному закону целью проведения эксперимента является обеспечение соблюдения прав и законных интересов правообладателей земельных участков, имеющих общую границу с земельными участками, на которых осуществляются строительство, реконструкция жилых домов, садовых домов и хозяйственных построек. Так, при возникновении с 1 марта 2027 года у гражданина или юрлица права на земельный участок, предназначенный для ИЖС, ведения личного подсобного хозяйства в границах населенного пункта или ведения гражданами садоводства для собственных нужд, в течение 30 дней со дня возникновения такого права уполномоченный орган государственной власти Московской области направляет указанным гражданину или юридическому лицу градостроительный план такого земельного участка. При этом указанным гражданам и юрлицам не требуется подавать заявление о выдаче градостроительного плана. Также уполномоченный орган обязан передать в федеральную государственную географическую инфо</p>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 2.12.26 · 383-ФЗ</div>
+  
+  <div class="card-tags">ГРАЖДАНСКОЕ ПРАВО</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_550509/">О внесении изменений в Земельный кодекс Российской Федерации и статьи 2 и 4 Федерального закона</a></h3>
+  <p class="card-annotation">Уточнен порядок предоставления земельных участков над подземными гаражами Закон принят во исполнение Постановления Конституционного Суда РФ от 11.06.2024 N 29-П. Закон устанавливает, что земельные участки, находящиеся в государственной или муниципальной собственности, под поверхностью которых расположены здания, сооружения, предоставляются собственникам и иным правообладателям таких зданий, сооружений в собственность или аренду в границах наземных частей таких зданий, сооружений, обеспечивающих доступ (вход, въезд) в такие здания, сооружения. Положения пункта 2 статьи 39.20 Земельного кодекса РФ распространены на лиц, имеющих в частной собственности помещения в зданиях, сооружениях, которые находятся под землей. Использование земель или земельных участков, находящихся в государственной или муниципальной собственности, за исключением земельных участков, предоставленных гражданам или юридическим лицам, может осуществляться без предоставления земельных участков и установления сервитута, публичного сервитута в случае капитального или текущего ремонта находящихся под поверхностью земли здания или сооружения, не являющегося линейным объектом. Разрешение на использование земель или земель</p>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 2.12.26 · 386-ФЗ</div>
+  
+  <div class="card-tags">ГРАЖДАНСКОЕ ПРАВО</div>
+</article></div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">9</span></div>
+<div class="ledger"><div class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/173501">
+  <span class="ledger-date">опубл. 3.12.26</span>
+  <span class="ledger-title">О внесении изменений в приказ Министра обороны Российской Федерации от 24 сентября 2020 г. № 477 &quot;Об утверждении Порядка реализации накопительно-ипотечной системы жилищного обеспечения военнослужащих в Вооруженных Силах Российской Федерации</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<p class="ledger-annotation">Проект Минобороны меняет порядок реализации накопительно-ипотечной системы жилищного обеспечения военнослужащих. Текст проекта не удалось получить; детали поправок требуют ручной проверки. <span class="badge-review">⚠ требует проверки</span></p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550373/">
+  <span class="ledger-date">от 3.12.26</span>
+  <span class="ledger-title">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Региональный государственный жилищный контроль (надзор)&quot; (утв. Минстроем России 28.07.2026)</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Утвержден перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования, соблюдение которых оценивается в рамках регионального государственного жилищного контроля (надзора) В перечне приведены в числе прочего гиперссылка на текст нормативного правового акта на официальном интернет-портале правовой информации (www.pravo.gov.ru), реквизиты структурных единиц нормативного правового акта, содержащих обязательные требования, виды экономической деятельности лиц, обязанных соблюдать установленные нормативным правовым актом обязательные требования, в соответствии с ОКВЭД.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550383/">
+  <span class="ledger-date">от 3.12.26</span>
+  <span class="ledger-title">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Региональный государственный лицензионный контроль за осуществлением предпринимательской деятельности по управлению многоквартирными домами&quot; (утв. Минстроем России 28.07.2026)</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Утвержден перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования, соблюдение которых оценивается в рамках регионального государственного лицензионного контроля за осуществлением предпринимательской деятельности по управлению многоквартирными домами В перечне приведены в числе прочего гиперссылка на текст нормативного правового акта на официальном интернет-портале правовой информации (www.pravo.gov.ru), реквизиты структурных единиц нормативного правового акта, содержащих обязательные требования, виды экономической деятельности лиц, обязанных соблюдать установленные нормативным правовым актом обязательные требования, в соответствии с ОКВЭД.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550374/">
+  <span class="ledger-date">от 3.12.26</span>
+  <span class="ledger-title">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Лицензирование предпринимательской деятельности по управлению многоквартирными домами&quot; (утв. Минстроем России 28.07.2026)</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Лицензирование предпринимательской деятельности по управлению многоквартирными домами: утвержден перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования В перечне приведены в числе прочего гиперссылка на текст нормативного правового акта на официальном интернет-портале правовой информации (www.pravo.gov.ru), реквизиты структурных единиц нормативного правового акта, содержащих обязательные требования, виды экономической деятельности лиц, обязанных соблюдать установленные нормативным правовым актом обязательные требования, в соответствии с ОКВЭД.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550382/">
+  <span class="ledger-date">от 3.12.26</span>
+  <span class="ledger-title">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Федеральный государственный контроль (надзор) за состоянием, содержанием, сохранением, использованием, популяризацией и государственной охраной объектов культурного наследия&quot; (утв. Минкультуры России 23.10.2026)</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Госконтроль за сохранением объектов культурного наследия: обновлен перечень НПА, содержащих обязательные требования Перечень содержит в том числе: гиперссылки на тексты нормативных правовых актов на официальном интернет-портале правовой информации; реквизиты структурных единиц нормативных правовых актов, содержащих обязательные требования; категории лиц, обязанных соблюдать обязательные требования; виды экономической деятельности лиц, обязанных соблюдать обязательные требования, в соответствии с ОКВЭД; реквизиты структурных единиц нормативного правового акта, предусматривающих установление административной ответственности за несоблюдение обязательного требования.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550463/">
+  <span class="ledger-date">от 3.12.26</span>
+  <span class="ledger-title">&quot;Перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования. Аттестация специалистов в области сохранения объектов культурного наследия (за исключением спасательных археологических полевых работ), в области реставрации иных культурных ценностей&quot; (утв. Минкультуры России 23.10.2026)</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Аттестация специалистов в области сохранения объектов культурного наследия (за исключением спасательных археологических полевых работ), в области реставрации иных культурных ценностей: утвержден перечень нормативных правовых актов (их отдельных положений), содержащих обязательные требования В перечне приведены в числе прочего гиперссылка на текст нормативного правового акта на официальном интернет-портале правовой информации (www.pravo.gov.ru), реквизиты структурных единиц нормативного правового акта, содержащих обязательные требования, виды экономической деятельности лиц, обязанных соблюдать установленные нормативным правовым актом обязательные требования, в соответствии с ОКВЭД.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550507/">
+  <span class="ledger-date">от 2.12.26</span>
+  <span class="ledger-title">О внесении изменений в Федеральный закон</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">Упраздняется механизм изменения кадастровой стоимости объектов недвижимости на основе индексов рынка недвижимости Признаны утратившими силу статья 19.1 Федерального закона от 3 июля 2016 года N 237-ФЗ &quot;О государственной кадастровой оценке&quot;, а также ряд иных положений указанного федерального закона и иных законодательных актов. Настоящий федеральный закон вступает в силу со дня его официального опубликования. Изменение кадастровой стоимости объектов недвижимости, сведения о которой содержатся в ЕГРН, в случае изменения величины индексов рынка недвижимости, рассчитанных до дня вступления в силу настоящего федерального закона, не осуществляется.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_550371/">
+  <span class="ledger-date">от 1.12.26</span>
+  <span class="ledger-title">Об исполнении положений Федерального закона от 30.11.2026 N 363-ФЗ в части, относящейся к налогообложению имущества</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">ФНС подготовлен перечень основных изменений по вопросам налогообложения имущества, внесенных в НК РФ Законом N 363-ФЗ Приведем некоторые из них: с 2022 года налоговые льготы по транспортному и земельному налогам, налогу на имущество физлиц распространены на родителей (усыновителей) участников СВО независимо от факта нахождения их на иждивении; начиная с первого отчетного периода 2027 года повышающие коэффициенты 2 и 4 не применяются в отношении земельных участков, приобретенных для ИЖС, используемых в предпринимательской деятельности, и земельных участков, кадастровая стоимость каждого из которых превышает 300 млн рублей, налогообложение которых производится по налоговой ставке в размере, не превышающем 1,5% для &quot;прочих&quot; земель; с 2028 года вводится порядок уведомления физлица о получении налоговым органом сведений, подтверждающих его право на налоговые льготы по НК РФ (за исключением данных из обращений самого гражданина). Сообщение по форме ФНС придет в личный кабинет налогоплательщика или на Госуслуги.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=450617">
+  <span class="ledger-date">от 27.11.26</span>
+  <span class="ledger-title">О внесении изменений в постановление Правительства Москвы от 28 ноября 2014 г. N 700-ПП</span>
+  <span class="ledger-src">КонсультантПлюс (Москва)</span>
+</a>
+<p class="ledger-annotation">С 01.01.2027 внесены изменения в постановление Правительства Москвы &quot;Об определении перечня объектов недвижимого имущества, в отношении которых налоговая база определяется как их кадастровая стоимость&quot;. В новой редакции изложены следующие перечни: - Здания, строения и сооружения, в отношении которых налоговая база определяется как их кадастровая стоимость; - Нежилые помещения, в отношении которых налоговая база определяется как их кадастровая стоимость, расположенные в многоквартирных домах либо в зданиях (строениях, сооружениях), включенных в перечень пешеходных зон общегородского значения, улиц с интенсивным пешеходным движением и зданий (строений, сооружений), непосредственно к ним примыкающих, необходимый в целях исчисления налога на имущество организаций.</p>
+</div></div>
+</section>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+</div>
+</div>
