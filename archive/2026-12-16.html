@@ -1,0 +1,473 @@
+<meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ">
+
+
+<title>Вестник ГрК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">16 декабря 2026, 10:02 &middot; окно поиска с 13 декабря 2026</div>
+<div class="rule"></div>
+<div class="stats">
+<div><div class="stat-num">192</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">6</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">2</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow">
+<div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
+<div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
+</section>
+<section class="group is-federal">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">6</span></div>
+<div class="cards"><article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-soon">общественные обсуждения — осталось 8 дней, до 24 декабря 2026</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/173906">Решение о порядке предоставления субсидии № 23-62108-01223-Р</a></h3>
+  <p class="card-annotation">Минстрой представил решение о субсидировании недополученных доходов банков и ВЭБ.РФ по кредитам участникам свободной экономической зоны Крыма и Севастополя. Средства связаны с финансированием инвестиционных проектов.</p>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 15.12.26 · 07/26/12-26/00173906</div>
+  
+  <div class="card-tags">Решение о порядке предоставления субсидии</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 11 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/173907">Об утверждении предмета охраны, границ территории и требований к градостроительным регламентам в границах территории исторического поселения федерального значения город Кострома Костромской области</a></h3>
+  <p class="card-annotation">Предлагается установить предмет охраны и границы исторического поселения федерального значения Кострома. Проект также определяет требования к градостроительным регламентам в его границах.</p>
+  <div class="card-meta"><span class="kind">проект</span> · Минкультуры России · опубликован 15.12.26 · 01/02/12-26/00173907</div>
+  
+  <div class="card-tags">исторические поселения</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551554/">Распоряжение Правительства РФ от 07.12.2026 N 3727-р &lt;Об утверждении Стратегии сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года&gt;</a></h3>
+  <p class="card-annotation">Правительством утверждена Стратегия сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года Цели стратегии - создание условий и активизация неотложных и преобразующих скоординированных действий органов государственной власти РФ, органов государственной власти субъектов РФ, органов местного самоуправления, научных организаций, коммерческих и некоммерческих организаций при участии всего общества, в том числе коренных малочисленных народов РФ, для долгосрочного сохранения и устойчивого использования биологического разнообразия как основы экологического благополучия, устойчивого экологически ориентированного роста экономики РФ и обеспечения потребностей нынешнего и будущих поколений. Национальными задачами, учитывающими общегосударственные и отраслевые документы стратегического планирования, являются, в частности, следующие: совершенствование пространственного планирования, территориального планирования и градостроительного зонирования в целях обеспечения сохранения, восстановления и устойчивого использования биологического разнообразия в целях сохранения наземных и водных экосистем, представляющих высокую экологическую ценность, а</p>
+  <div class="card-meta"><span class="kind">документ</span> · Российская Федерация · от 15.12.26</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">Госдума (СОЗД)</span>
+    <span class="chip chip-neutral">1.2 Прохождение законопроекта у Председателя Государственной Думы</span>
+  </div>
+  <h3 class="card-title"><a href="https://sozd.duma.gov.ru/bill/57439-9">О внесении изменения в статью 9 Федерального закона &quot;Об участии в долевом строительстве многоквартирных домов и иных объектов недвижимости и о внесении изменений в некоторые законодательные акты Российской Федерации</a></h3>
+  <p class="card-annotation">Предлагается индексировать возвращаемые дольщику средства при расторжении договора по основаниям, предусмотренным статьёй 9 закона № 214-ФЗ. Индексация учитывает изменение цен на первичное жильё в регионе за период от внесения денег до возврата.</p>
+  <div class="card-meta"><span class="kind">проект</span> · Государственная Дума РФ · внесён 14.12.26 · 57439-9</div>
+  
+  <div class="card-tags">Комитет ГД по строительству и ЖКХ</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551487/">Об утверждении Административного регламента Федеральной службы государственной регистрации, кадастра и картографии по предоставлению государственной услуги</a></h3>
+  <p class="card-annotation">Ведение реестра СРО, в отношении которых не определен орган по надзору: обновлен регламент предоставления госуслуги Определены круг заявителей в рамках соответствующей госуслуги, предоставляемой Росреестром, а также максимальные сроки ее предоставления. За предоставление услуги уплачивается госпошлина в размере, предусмотренном подпунктом 4 пункта 1 статьи 333.33 НК РФ. Утратившим силу признан Приказ Росреестра от 27.05.2019 N П/0206 &quot;Об утверждении Административного регламента предоставления Федеральной службой государственной регистрации, кадастра и картографии государственной услуги по внесению сведений о некоммерческой организации в государственный реестр саморегулируемых организаций, в отношении которых не определен уполномоченный федеральный орган исполнительной власти, осуществляющий функции по контролю (надзору) за их деятельностью&quot;.</p>
+  <div class="card-meta"><span class="kind">Приказ Росреестра</span> · Приказ Росреестра · от 3.11.26 · П/0487/26</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article>
+<article class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551546/">Об утверждении формы проверочного листа (списка контрольных вопросов, ответы на которые свидетельствуют о соблюдении или несоблюдении контролируемым лицом обязательных требований), применяемого должностными лицами Федеральной службы государственной регистрации, кадастра и картографии (ее территориальными органами) при осуществлении федерального государственного надзора за деятельностью саморегулируемых организаций оценщиков</a></h3>
+  <p class="card-annotation">Утверждена новая форма чек-листа, применяемого должностными лицами Росреестра при осуществлении федерального государственного надзора за деятельностью саморегулируемых организаций оценщиков Признан утратившим силу Приказ Росреестра от 10 марта 2026 г. N П/0114/26. Настоящий приказ действует до 31 декабря 2028 года включительно.</p>
+  <div class="card-meta"><span class="kind">Приказ Росреестра</span> · Приказ Росреестра · от 7.08.26 · П/0363/26</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article></div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">2</span></div>
+<div class="ledger"><div class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/173915">
+  <span class="ledger-date">опубл. 15.12.26</span>
+  <span class="ledger-title">Субсидии российским организациям на компенсацию части затрат на приобретение электрозарядных станций постоянного тока, а также на их технологическое присоединение к электрическим сетям</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<p class="ledger-annotation">Минпромторг представил решение о субсидировании затрат российских организаций на приобретение и технологическое присоединение электрозарядных станций постоянного тока. Решение определяет условия предоставления поддержки и требования к получателям.</p>
+</div>
+<div class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_551482/">
+  <span class="ledger-date">от 15.12.26</span>
+  <span class="ledger-title">&lt;Информация&gt; ФНС России &quot;С 1 января расширяется межведомственное взаимодействие для беззаявительного применения льгот по налогам на имущество&quot;</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<p class="ledger-annotation">ФНС: с 1 января 2027 года вступят в силу изменения, направленные на расширение информационного взаимодействия в целях применения налоговых льгот в проактивном порядке без обращения физлиц - владельцев недвижимости и транспортных средств в налоговые органы Сообщается, что в налоговые органы в рамках межведомственного взаимодействия будут передаваться сведения, в частности: о легковых автомобилях, полученных через органы соцзащиты, а также о переданных легковых автомобилях, оборудованных для использования инвалидами; о землях сельхозназначения и землях, используемых для ведения сельского хозяйства; сведения из ГИС &quot;Единая централизованная цифровая платформа в социальной сфере&quot; о Героях Российской Федерации; сведения о родителях (усыновителях) участников СВО. Граждане, имеющие право на льготы, могут представить в налоговые органы соответствующее заявление и подтверждающие документы. В случае отсутствия заявления льгота применяется проактивно.</p>
+</div></div>
+</section>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+</div>
+</div>
+<section style="padding:1em"><h2>Проверка источников</h2><p>regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru, consultant.ru (Москва и РФ): сбор завершён без зарегистрированных ошибок.</p><p>mos.ru: обе страницы недоступны для проверки из-за ошибки сертификата и ограничения веб-доступа.</p></section>
