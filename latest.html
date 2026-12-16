@@ -1,4 +1,21 @@
-<meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ">
+<style>
+    .issue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .issue-nav a{border:1px solid #b9ccc6;border-radius:20px;padding:5px 12px;color:#17594d;text-decoration:none}
+    .issue-panel{background:#edf4f0;border:1px solid #c9ded4;border-radius:14px;padding:16px 20px;margin:18px 0}
+    .issue-panel h2{margin:0 0 8px;font-size:1.2rem}.issue-panel ul{padding-left:20px;margin:8px 0}
+    .issue-panel li{margin:8px 0}.issue-panel p{margin:4px 0}.issue-panel small{color:#536763}
+    .dit-action{border-left:3px solid #26765c;padding:8px 12px;background:#edf4f0;border-radius:4px}
+    [id^="document-"],[id^="section-"],#dit-overview{scroll-margin-top:16px}
+    .issue-nav a:focus-visible,.issue-panel a:focus-visible{outline:2px solid #12605d;outline-offset:3px}
+    .compact-control{display:flex;justify-content:flex-end;margin:12px 0}
+    #compact-toggle{font:inherit;border:1px solid #b9ccc6;border-radius:20px;padding:6px 14px;background:white;color:#17594d;cursor:pointer}
+    #compact-toggle[aria-pressed="true"]{background:#17594d;color:white}
+    .long-annotation summary{cursor:pointer;color:#17594d;font-size:.85em}
+    .long-annotation .when-closed,.long-annotation[open] .when-closed{display:none}
+    .long-annotation:not([open]) .when-closed{display:inline}
+    .long-annotation:not([open]) .when-open{display:none}
+    .long-annotation p{margin:8px 0}.annotation-wrap .badge{display:inline-block}
+    </style><meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ">
 
 
 <title>Вестник ГрК</title>
@@ -367,20 +384,20 @@ section.group { margin-bottom: 44px; }
 <div class="eyebrow">Мониторинг НПА · градостроительство</div>
 <h1>Вестник ГрК</h1>
 <div class="masthead-meta">16 декабря 2026, 10:02 &middot; окно поиска с 13 декабря 2026</div>
-<div class="rule"></div>
+<div class="rule"></div><div class="compact-control"><button type="button" id="compact-toggle" aria-pressed="false">Компактный режим</button></div><nav class="issue-nav" aria-label="Разделы выпуска"><a href="#dit-overview">Для ДИТ</a><a href="#section-1">Москва</a><a href="#section-2">Федеральный уровень</a><a href="#section-3">Смежные темы</a></nav><section class="issue-panel"><h2>Главное за день</h2><ul><li><a href="#document-2">Об утверждении предмета охраны, границ территории и требований к градостроительным регламентам в границах территории исторического поселения федерального значения город Кострома Костромской области</a></li><li><a href="#document-1">Решение о порядке предоставления субсидии № 23-62108-01223-Р</a></li><li><a href="#document-3">Распоряжение Правительства РФ от 07.12.2026 N 3727-р &lt;Об утверждении Стратегии сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года&gt;</a></li></ul><small>Подборка по отметкам ДИТ и срокам обсуждений.</small></section><section class="issue-panel" id="dit-overview"><h2>Для ДИТ</h2><p>Документов с отметкой ДИТ в выпуске нет.</p></section>
 <div class="stats">
 <div><div class="stat-num">192</div><div class="stat-label">проверено документов</div></div>
 <div><div class="stat-num">6</div><div class="stat-label">новых профильных</div></div>
 <div><div class="stat-num">2</div><div class="stat-label">смежных тем</div></div>
 <div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
 </div>
-<section class="group is-moscow">
+<section class="group is-moscow" id="section-1">
 <div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
 <div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
 </section>
-<section class="group is-federal">
+<section class="group is-federal" id="section-2">
 <div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">6</span></div>
-<div class="cards"><article class="card card-federal">
+<div class="cards"><article id="document-1" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">regulation.gov.ru</span>
     <span class="chip chip-soon">общественные обсуждения — осталось 8 дней, до 24 декабря 2026</span>
@@ -391,7 +408,7 @@ section.group { margin-bottom: 44px; }
   
   <div class="card-tags">Решение о порядке предоставления субсидии</div>
 </article>
-<article class="card card-federal">
+<article id="document-2" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">regulation.gov.ru</span>
     <span class="chip chip-open">общественные обсуждения до 11 января 2027</span>
@@ -402,72 +419,87 @@ section.group { margin-bottom: 44px; }
   
   <div class="card-tags">исторические поселения</div>
 </article>
-<article class="card card-federal">
+<article id="document-3" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
     <span class="chip chip-neutral">опубликован</span>
   </div>
   <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551554/">Распоряжение Правительства РФ от 07.12.2026 N 3727-р &lt;Об утверждении Стратегии сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года&gt;</a></h3>
-  <p class="card-annotation">Правительством утверждена Стратегия сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года Цели стратегии - создание условий и активизация неотложных и преобразующих скоординированных действий органов государственной власти РФ, органов государственной власти субъектов РФ, органов местного самоуправления, научных организаций, коммерческих и некоммерческих организаций при участии всего общества, в том числе коренных малочисленных народов РФ, для долгосрочного сохранения и устойчивого использования биологического разнообразия как основы экологического благополучия, устойчивого экологически ориентированного роста экономики РФ и обеспечения потребностей нынешнего и будущих поколений. Национальными задачами, учитывающими общегосударственные и отраслевые документы стратегического планирования, являются, в частности, следующие: совершенствование пространственного планирования, территориального планирования и градостроительного зонирования в целях обеспечения сохранения, восстановления и устойчивого использования биологического разнообразия в целях сохранения наземных и водных экосистем, представляющих высокую экологическую ценность, а</p>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Правительством утверждена Стратегия сохранения и устойчивого использования биологического разнообразия Российской Федерации на период до 2036 года Цели стратегии - создание условий и активизация неотложных и преобразующих скоординированных действий органов государственной власти РФ, органов государственной власти субъектов РФ, органов местного самоуправления, научных организаций, коммерческих и некоммерческих организаций при участии всего общества, в том числе коренных малочисленных народов РФ, для долгосрочного сохранения и устойчивого использования биологического разнообразия как основы экологического благополучия, устойчивого экологически ориентированного роста экономики РФ и обеспечения потребностей нынешнего и будущих поколений. Национальными задачами, учитывающими общегосударственные и отраслевые документы стратегического планирования, являются, в частности, следующие: совершенствование пространственного планирования, территориального планирования и градостроительного зонирования в целях обеспечения сохранения, восстановления и устойчивого использования биологического разнообразия в целях сохранения наземных и водных экосистем, представляющих высокую экологическую ценность, а</p></details></div>
   <div class="card-meta"><span class="kind">документ</span> · Российская Федерация · от 15.12.26</div>
   
   <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
 </article>
-<article class="card card-federal">
+<article id="document-4" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">Госдума (СОЗД)</span>
     <span class="chip chip-neutral">1.2 Прохождение законопроекта у Председателя Государственной Думы</span>
   </div>
   <h3 class="card-title"><a href="https://sozd.duma.gov.ru/bill/57439-9">О внесении изменения в статью 9 Федерального закона &quot;Об участии в долевом строительстве многоквартирных домов и иных объектов недвижимости и о внесении изменений в некоторые законодательные акты Российской Федерации</a></h3>
-  <p class="card-annotation">Предлагается индексировать возвращаемые дольщику средства при расторжении договора по основаниям, предусмотренным статьёй 9 закона № 214-ФЗ. Индексация учитывает изменение цен на первичное жильё в регионе за период от внесения денег до возврата.</p>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Предлагается индексировать возвращаемые дольщику средства при расторжении договора по основаниям, предусмотренным статьёй 9 закона № 214-ФЗ. Индексация учитывает изменение цен на первичное жильё в регионе за период от внесения денег до возврата.</p></details></div>
   <div class="card-meta"><span class="kind">проект</span> · Государственная Дума РФ · внесён 14.12.26 · 57439-9</div>
   
   <div class="card-tags">Комитет ГД по строительству и ЖКХ</div>
 </article>
-<article class="card card-federal">
+<article id="document-5" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
     <span class="chip chip-neutral">опубликован</span>
   </div>
   <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551487/">Об утверждении Административного регламента Федеральной службы государственной регистрации, кадастра и картографии по предоставлению государственной услуги</a></h3>
-  <p class="card-annotation">Ведение реестра СРО, в отношении которых не определен орган по надзору: обновлен регламент предоставления госуслуги Определены круг заявителей в рамках соответствующей госуслуги, предоставляемой Росреестром, а также максимальные сроки ее предоставления. За предоставление услуги уплачивается госпошлина в размере, предусмотренном подпунктом 4 пункта 1 статьи 333.33 НК РФ. Утратившим силу признан Приказ Росреестра от 27.05.2019 N П/0206 &quot;Об утверждении Административного регламента предоставления Федеральной службой государственной регистрации, кадастра и картографии государственной услуги по внесению сведений о некоммерческой организации в государственный реестр саморегулируемых организаций, в отношении которых не определен уполномоченный федеральный орган исполнительной власти, осуществляющий функции по контролю (надзору) за их деятельностью&quot;.</p>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Ведение реестра СРО, в отношении которых не определен орган по надзору: обновлен регламент предоставления госуслуги Определены круг заявителей в рамках соответствующей госуслуги, предоставляемой Росреестром, а также максимальные сроки ее предоставления. За предоставление услуги уплачивается госпошлина в размере, предусмотренном подпунктом 4 пункта 1 статьи 333.33 НК РФ. Утратившим силу признан Приказ Росреестра от 27.05.2019 N П/0206 &quot;Об утверждении Административного регламента предоставления Федеральной службой государственной регистрации, кадастра и картографии государственной услуги по внесению сведений о некоммерческой организации в государственный реестр саморегулируемых организаций, в отношении которых не определен уполномоченный федеральный орган исполнительной власти, осуществляющий функции по контролю (надзору) за их деятельностью&quot;.</p></details></div>
   <div class="card-meta"><span class="kind">Приказ Росреестра</span> · Приказ Росреестра · от 3.11.26 · П/0487/26</div>
   
   <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
 </article>
-<article class="card card-federal">
+<article id="document-6" class="card card-federal">
   <div class="card-top">
     <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
     <span class="chip chip-neutral">опубликован</span>
   </div>
   <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551546/">Об утверждении формы проверочного листа (списка контрольных вопросов, ответы на которые свидетельствуют о соблюдении или несоблюдении контролируемым лицом обязательных требований), применяемого должностными лицами Федеральной службы государственной регистрации, кадастра и картографии (ее территориальными органами) при осуществлении федерального государственного надзора за деятельностью саморегулируемых организаций оценщиков</a></h3>
-  <p class="card-annotation">Утверждена новая форма чек-листа, применяемого должностными лицами Росреестра при осуществлении федерального государственного надзора за деятельностью саморегулируемых организаций оценщиков Признан утратившим силу Приказ Росреестра от 10 марта 2026 г. N П/0114/26. Настоящий приказ действует до 31 декабря 2028 года включительно.</p>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Утверждена новая форма чек-листа, применяемого должностными лицами Росреестра при осуществлении федерального государственного надзора за деятельностью саморегулируемых организаций оценщиков Признан утратившим силу Приказ Росреестра от 10 марта 2026 г. N П/0114/26. Настоящий приказ действует до 31 декабря 2028 года включительно.</p></details></div>
   <div class="card-meta"><span class="kind">Приказ Росреестра</span> · Приказ Росреестра · от 7.08.26 · П/0363/26</div>
   
   <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
 </article></div>
 </section>
-<section class="group">
+<section class="group" id="section-3">
 <div class="group-head"><h2>Смежные темы</h2><span class="group-count">2</span></div>
-<div class="ledger"><div class="ledger-item">
+<div class="ledger"><div id="document-7" class="ledger-item">
 <a class="ledger-row" href="https://regulation.gov.ru/projects/173915">
   <span class="ledger-date">опубл. 15.12.26</span>
   <span class="ledger-title">Субсидии российским организациям на компенсацию части затрат на приобретение электрозарядных станций постоянного тока, а также на их технологическое присоединение к электрическим сетям</span>
   <span class="ledger-src">regulation.gov.ru</span>
 </a>
-<p class="ledger-annotation">Минпромторг представил решение о субсидировании затрат российских организаций на приобретение и технологическое присоединение электрозарядных станций постоянного тока. Решение определяет условия предоставления поддержки и требования к получателям.</p>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Минпромторг представил решение о субсидировании затрат российских организаций на приобретение и технологическое присоединение электрозарядных станций постоянного тока. Решение определяет условия предоставления поддержки и требования к получателям.</p></details></div>
 </div>
-<div class="ledger-item">
+<div id="document-8" class="ledger-item">
 <a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_551482/">
   <span class="ledger-date">от 15.12.26</span>
   <span class="ledger-title">&lt;Информация&gt; ФНС России &quot;С 1 января расширяется межведомственное взаимодействие для беззаявительного применения льгот по налогам на имущество&quot;</span>
   <span class="ledger-src">КонсультантПлюс (РФ)</span>
 </a>
-<p class="ledger-annotation">ФНС: с 1 января 2027 года вступят в силу изменения, направленные на расширение информационного взаимодействия в целях применения налоговых льгот в проактивном порядке без обращения физлиц - владельцев недвижимости и транспортных средств в налоговые органы Сообщается, что в налоговые органы в рамках межведомственного взаимодействия будут передаваться сведения, в частности: о легковых автомобилях, полученных через органы соцзащиты, а также о переданных легковых автомобилях, оборудованных для использования инвалидами; о землях сельхозназначения и землях, используемых для ведения сельского хозяйства; сведения из ГИС &quot;Единая централизованная цифровая платформа в социальной сфере&quot; о Героях Российской Федерации; сведения о родителях (усыновителях) участников СВО. Граждане, имеющие право на льготы, могут представить в налоговые органы соответствующее заявление и подтверждающие документы. В случае отсутствия заявления льгота применяется проактивно.</p>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>ФНС: с 1 января 2027 года вступят в силу изменения, направленные на расширение информационного взаимодействия в целях применения налоговых льгот в проактивном порядке без обращения физлиц - владельцев недвижимости и транспортных средств в налоговые органы Сообщается, что в налоговые органы в рамках межведомственного взаимодействия будут передаваться сведения, в частности: о легковых автомобилях, полученных через органы соцзащиты, а также о переданных легковых автомобилях, оборудованных для использования инвалидами; о землях сельхозназначения и землях, используемых для ведения сельского хозяйства; сведения из ГИС &quot;Единая централизованная цифровая платформа в социальной сфере&quot; о Героях Российской Федерации; сведения о родителях (усыновителях) участников СВО. Граждане, имеющие право на льготы, могут представить в налоговые органы соответствующее заявление и подтверждающие документы. В случае отсутствия заявления льгота применяется проактивно.</p></details></div>
 </div></div>
 </section>
 <div class="footer">
 <div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
 </div>
 </div>
-<section style="padding:1em"><h2>Проверка источников</h2><p>regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru, consultant.ru (Москва и РФ): сбор завершён без зарегистрированных ошибок.</p><p>mos.ru: обе страницы недоступны для проверки из-за ошибки сертификата и ограничения веб-доступа.</p></section>
+<section style="padding:1em"><h2>Проверка источников</h2><p>regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru, consultant.ru (Москва и РФ): сбор завершён без зарегистрированных ошибок.</p><p>mos.ru: обе страницы недоступны для проверки из-за ошибки сертификата и ограничения веб-доступа.</p></section><script>
+    (() => {
+      const button = document.getElementById('compact-toggle');
+      const notes = [...document.querySelectorAll('details.long-annotation')];
+      if (!button || !notes.length) { if (button) button.hidden = true; return; }
+      function sync() {
+        button.setAttribute('aria-pressed', String(notes.every(note => !note.open)));
+      }
+      button.addEventListener('click', () => {
+        const collapse = notes.some(note => note.open);
+        notes.forEach(note => { note.open = !collapse; });
+        sync();
+      });
+      notes.forEach(note => note.addEventListener('toggle', sync));
+    })();
+    </script>
