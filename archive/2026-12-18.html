@@ -1,0 +1,490 @@
+<style>
+    .issue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .issue-nav a{border:1px solid #b9ccc6;border-radius:20px;padding:5px 12px;color:#17594d;text-decoration:none}
+    .issue-panel{background:#edf4f0;border:1px solid #c9ded4;border-radius:14px;padding:16px 20px;margin:18px 0}
+    .issue-panel h2{margin:0 0 8px;font-size:1.2rem}.issue-panel ul{padding-left:20px;margin:8px 0}
+    .issue-panel li{margin:8px 0}.issue-panel p{margin:4px 0}.issue-panel small{color:#536763}
+    .dit-action{border-left:3px solid #26765c;padding:8px 12px;background:#edf4f0;border-radius:4px}
+    [id^="document-"],[id^="section-"],#dit-overview{scroll-margin-top:16px}
+    .issue-nav a:focus-visible,.issue-panel a:focus-visible{outline:2px solid #12605d;outline-offset:3px}
+    .compact-control{display:flex;justify-content:flex-end;margin:12px 0}
+    #compact-toggle{font:inherit;border:1px solid #b9ccc6;border-radius:20px;padding:6px 14px;background:white;color:#17594d;cursor:pointer}
+    #compact-toggle[aria-pressed="true"]{background:#17594d;color:white}
+    .long-annotation summary{cursor:pointer;color:#17594d;font-size:.85em}
+    .long-annotation .when-closed,.long-annotation[open] .when-closed{display:none}
+    .long-annotation:not([open]) .when-closed{display:inline}
+    .long-annotation:not([open]) .when-open{display:none}
+    .long-annotation p{margin:8px 0}.annotation-wrap .badge{display:inline-block}
+    </style><meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ">
+
+
+<title>Вестник ГрК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">18 декабря 2026, 10:01 &middot; окно поиска с 15 декабря 2026</div>
+<div class="rule"></div><div class="compact-control"><button type="button" id="compact-toggle" aria-pressed="false">Компактный режим</button></div><nav class="issue-nav" aria-label="Разделы выпуска"><a href="#dit-overview">Для ДИТ</a><a href="#section-1">Москва</a><a href="#section-2">Федеральный уровень</a><a href="#section-3">Смежные темы</a></nav><section class="issue-panel"><h2>Главное за день</h2><ul><li><a href="#document-1">О внесении изменений в статьи 3.6 и 3.9 Федерального закона</a></li><li><a href="#document-2">О внесении изменения в приложение № 2 к приказу ФСО России от 30 марта 2026 г. № 27 «Об установлении зоны охраняемого объекта (Ставропольский край, город-курорт Кисловодск, кадастровый квартал: 26:34:000000)»</a></li><li><a href="#document-3">Проект приказа Ростехнадзора &quot;Об утверждении Административного регламента Федеральной службы по экологическому, технологическому и атомному надзору по предоставлению государственной услуги &quot;Аттестация физических лиц на право проведения строительного контроля в процессе строительства, реконструкции и капитального ремонта объектов Донецкой Народной Республики, Луганской Народной Республики, Запорожской области и Херсонской области&quot;</a></li></ul><small>Подборка по отметкам ДИТ и срокам обсуждений.</small></section><section class="issue-panel" id="dit-overview"><h2>Для ДИТ</h2><p>Документов с отметкой ДИТ в выпуске нет.</p></section>
+<div class="stats">
+<div><div class="stat-num">277</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">1</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">6</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow" id="section-1">
+<div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
+<div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
+</section>
+<section class="group is-federal" id="section-2">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">1</span></div>
+<div class="cards"><article id="document-1" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551716/">О внесении изменений в статьи 3.6 и 3.9 Федерального закона</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>До 1 января 2031 года продлен срок действия &quot;линейной амнистии&quot; В частности, до указанной даты публичный сервитут может быть установлен на основании ходатайства субъекта естественной монополии для эксплуатации используемого им линейного объекта в сфере деятельности субъекта естественной монополии или на основании ходатайства оператора связи для эксплуатации линии связи, в отношении которых у таких субъекта или оператора связи отсутствуют права, предусмотренные законодательством, и которые эксплуатируются для организации электро-, газо-, тепло-, водоснабжения населения, водоотведения и оказания населению услуг связи. Предоставление правоустанавливающих документов на указанный линейный объект не требуется.</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 16.12.26 · 403-ФЗ</div>
+  
+  <div class="card-tags">ГРАЖДАНСКОЕ ПРАВО</div>
+</article></div>
+</section>
+<section class="group" id="section-3">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">6</span></div>
+<div class="ledger"><div id="document-2" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/174026">
+  <span class="ledger-date">опубл. 17.12.26</span>
+  <span class="ledger-title">О внесении изменения в приложение № 2 к приказу ФСО России от 30 марта 2026 г. № 27 «Об установлении зоны охраняемого объекта (Ставропольский край, город-курорт Кисловодск, кадастровый квартал: 26:34:000000)»</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<p class="ledger-annotation">ФСО предлагает изменить перечень ограничений в зоне охраняемого объекта в Кисловодске. В новой редакции перечислены три земельных участка, на которых допускается строительство объектов капитального строительства.</p>
+</div>
+<div id="document-3" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/174020">
+  <span class="ledger-date">опубл. 17.12.26</span>
+  <span class="ledger-title">Проект приказа Ростехнадзора &quot;Об утверждении Административного регламента Федеральной службы по экологическому, технологическому и атомному надзору по предоставлению государственной услуги &quot;Аттестация физических лиц на право проведения строительного контроля в процессе строительства, реконструкции и капитального ремонта объектов Донецкой Народной Республики, Луганской Народной Республики, Запорожской области и Херсонской области&quot;</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<p class="ledger-annotation">Ростехнадзор предлагает утвердить регламент аттестации специалистов строительного контроля для объектов на указанных в проекте территориях. Регламент определяет порядок предоставления государственной услуги.</p>
+</div>
+<div id="document-4" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/173996">
+  <span class="ledger-date">опубл. 17.12.26</span>
+  <span class="ledger-title">Об утверждении Административного регламента Министерства сельского хозяйства Российской Федерации по предоставлению государственной услуги «Признание земель или земельного участка виноградопригодными землями»</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<p class="ledger-annotation">Минсельхоз предлагает утвердить порядок предоставления услуги по признанию земель пригодными для виноградарства. Текст проекта не приложен, поэтому конкретные требования требуют проверки. <span class="badge-review">⚠ требует проверки</span></p>
+</div>
+<div id="document-5" class="ledger-item">
+<a class="ledger-row" href="https://duma.mos.ru/ru/40/regulation_projects/12442">
+  <span class="ledger-date">внесён 16.12.26</span>
+  <span class="ledger-title">О внесении изменений в статью 4 Закона города Москвы от 1 ноября 2006 года № 54 «О стандартах города Москвы, применяемых при определении прав граждан на предоставление субсидий на оплату жилого помещения и коммунальных услуг» и статьи 7 и 79 Закона города Москвы от 27 января 2010 года № 2 «Основы жилищной политики города Москвы»</span>
+  <span class="ledger-src">Мосгордума</span>
+</a>
+<p class="ledger-annotation">Предлагаются изменения московских законов о стандартах для жилищных субсидий и об основах жилищной политики. Конкретные изменения требуют сверки с текстом проекта. <span class="badge-review">⚠ требует проверки</span></p>
+</div>
+<div id="document-6" class="ledger-item">
+<a class="ledger-row" href="https://duma.mos.ru/ru/38/adopted_documents/12436">
+  <span class="ledger-date">принят 16.12.26</span>
+  <span class="ledger-title">О Законе города Москвы «О внесении изменений в Закон города Москвы от 13 ноября 2024 года № 24 «Об объектах культурного наследия в городе Москве»</span>
+  <span class="ledger-src">Мосгордума</span>
+</a>
+<p class="ledger-annotation">Мосгордума опубликовала материал о законе Москвы, изменяющем закон об объектах культурного наследия. Содержание поправок по доступному заголовку не установлено. <span class="badge-review">⚠ требует проверки</span></p>
+</div>
+<div id="document-7" class="ledger-item">
+<a class="ledger-row" href="https://duma.mos.ru/ru/38/adopted_documents/12435">
+  <span class="ledger-date">принят 16.12.26</span>
+  <span class="ledger-title">О проекте закона города Москвы «О внесении изменений в Закон города Москвы от 13 ноября 2024 года № 24 «Об объектах культурного наследия в городе Москве»</span>
+  <span class="ledger-src">Мосгордума</span>
+</a>
+<p class="ledger-annotation">Мосгордума опубликовала решение о проекте изменений закона Москвы об объектах культурного наследия. Текст решения недоступен для проверки. <span class="badge-review">⚠ требует проверки</span></p>
+</div></div>
+</section>
+<section style="padding:1em"><h2>НСПД — изменения федерального законодательства</h2>
+<p>Новые значимые изменения не подтверждены. Проверка неполная: карточки Госдумы и сайт Росреестра недоступны.</p>
+<ul><li><a href="https://sozd.duma.gov.ru/bill/34171-9">№ 34171-9</a> касается ограничения сторонних кадастровых сервисов и использования незаконно полученных данных. По <a href="https://tvoi-zakon.ru/monitoring?page=4">вторичному источнику</a> 14 декабря назначен ответственный комитет, отзывы принимаются до 13 января. Официальную стадию и редакцию подтвердить не удалось.</li>
+<li><a href="https://sozd.duma.gov.ru/bill/1336438-8">№ 1336438-8</a> касается планирования картографических работ. <a href="https://docs.cntd.ru/document/1321325733">Постановление от 11 ноября</a> подтверждает первое чтение. Поправки ко второму чтению и дальнейшее движение не проверены.</li>
+<li>Отдельный проект об обязательном использовании НСПД по аналогии с ЕГРН не идентифицирован.</li></ul>
+<p>По <a href="https://www.consultant.ru/document/cons_doc_LAW_191496/50a1ddae0e012d506544b6cf2f696771bb96b591/">статье 18.1 № 431-ФЗ</a> предусмотрено использование федеральной системы при оказании соответствующих услуг. Запрет городских ИС из этого вывода не следует. ДИТ рекомендуется сверить окончательные формулировки № 34171-9 с использованием данных в АИС «Цифровой двойник» и при подтверждении ограничений направить замечания в ответственный комитет до указанного срока. Возможные расходы на изменение обмена данными требуют отдельной оценки.</p></section>
+<section style="padding:1em"><h2>Доступность источников</h2><p>regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, government.ru, consultant.ru-fd: сбор завершён без ошибок. sozd.duma.gov.ru: тайм-аут. consultant.ru-md: ошибка TLS. Сайт Росреестра и обе страницы mos.ru не открылись. Полный охват не подтверждён.</p></section>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+<div class="warn">Не ответили: sozd.duma.gov.ru ([Errno 60] Operation timed out), consultant.ru-md (&lt;urlopen error EOF occurred in violation of protocol (_ssl.c:1129)&gt;)</div>
+</div>
+</div>
+<script>
+    (() => {
+      const button = document.getElementById('compact-toggle');
+      const notes = [...document.querySelectorAll('details.long-annotation')];
+      if (!button || !notes.length) { if (button) button.hidden = true; return; }
+      function sync() {
+        button.setAttribute('aria-pressed', String(notes.every(note => !note.open)));
+      }
+      button.addEventListener('click', () => {
+        const collapse = notes.some(note => note.open);
+        notes.forEach(note => { note.open = !collapse; });
+        sync();
+      });
+      notes.forEach(note => note.addEventListener('toggle', sync));
+    })();
+    </script>
