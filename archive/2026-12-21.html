@@ -1,0 +1,493 @@
+<style>
+    .issue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .issue-nav a{border:1px solid #b9ccc6;border-radius:20px;padding:5px 12px;color:#17594d;text-decoration:none}
+    .issue-panel{background:#edf4f0;border:1px solid #c9ded4;border-radius:14px;padding:16px 20px;margin:18px 0}
+    .issue-panel h2{margin:0 0 8px;font-size:1.2rem}.issue-panel ul{padding-left:20px;margin:8px 0}
+    .issue-panel li{margin:8px 0}.issue-panel p{margin:4px 0}.issue-panel small{color:#536763}
+    .dit-action{border-left:3px solid #26765c;padding:8px 12px;background:#edf4f0;border-radius:4px}
+    [id^="document-"],[id^="section-"],#dit-overview{scroll-margin-top:16px}
+    .issue-nav a:focus-visible,.issue-panel a:focus-visible{outline:2px solid #12605d;outline-offset:3px}
+    .compact-control{display:flex;justify-content:flex-end;margin:12px 0}
+    #compact-toggle{font:inherit;border:1px solid #b9ccc6;border-radius:20px;padding:6px 14px;background:white;color:#17594d;cursor:pointer}
+    #compact-toggle[aria-pressed="true"]{background:#17594d;color:white}
+    .long-annotation summary{cursor:pointer;color:#17594d;font-size:.85em}
+    .long-annotation .when-closed,.long-annotation[open] .when-closed{display:none}
+    .long-annotation:not([open]) .when-closed{display:inline}
+    .long-annotation:not([open]) .when-open{display:none}
+    .long-annotation p{margin:8px 0}.annotation-wrap .badge{display:inline-block}
+    </style><meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ"><title>Вестник ГрК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">21 декабря 2026, 09:57 &middot; окно поиска с 16 декабря 2026</div>
+<div class="rule"></div><div class="compact-control"><button type="button" id="compact-toggle" aria-pressed="false">Компактный режим</button></div><nav class="issue-nav" aria-label="Разделы выпуска"><a href="#dit-overview">Для ДИТ</a><a href="#section-1">Москва</a><a href="#section-2">Федеральный уровень</a><a href="#section-3">Смежные темы</a></nav><section class="issue-panel"><h2>Главное за день</h2><ul><li><a href="#document-1">О внесении изменения в постановление Правительства Москвы от 28 августа 2026 г. N 2358-ПП и признании утратившими силу правовых актов (отдельных положений правовых актов) города Москвы</a></li><li><a href="#document-2">О внесении изменений в правовые акты города Москвы</a></li><li><a href="#document-3">&quot;Методические рекомендации Банка России по обеспечению безопасности использования стороннего программного обеспечения финансовых организаций&quot; (утв. Банком России 27.11.2026 N 8-МР)</a></li></ul><small>Подборка по отметкам ДИТ и срокам обсуждений.</small></section><section class="issue-panel" id="dit-overview"><h2>Для ДИТ</h2><p>Документов с отметкой ДИТ в выпуске нет.</p></section>
+<div class="stats">
+<div><div class="stat-num">293</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">4</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">3</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow" id="section-1">
+<div class="group-head"><h2>Москва</h2><span class="group-count">2</span></div>
+<div class="cards"><article id="document-1" class="card card-moscow">
+  <div class="card-top">
+    <span class="tag tag-moscow">КонсультантПлюс (Москва)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=451293">О внесении изменения в постановление Правительства Москвы от 28 августа 2026 г. N 2358-ПП и признании утратившими силу правовых актов (отдельных положений правовых актов) города Москвы</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Признано утратившим силу постановление Правительства Москвы от 22 февраля 2017 г. N 55-ПП. В связи с этим внесены изменения в постановление Правительства Москвы &quot;Об утверждении Положения о Комитете государственного строительного надзора города Москвы&quot;. Комитет больше не осуществляет полномочия по выдаче застройщику заключения о соответствии застройщика и проектной декларации требованиям, установленным Федеральным законом от 30 декабря 2004 г. N 214-ФЗ, либо мотивированного отказа в выдаче такого заключения.</p></details></div>
+  <div class="card-meta"><span class="kind">Постановление Правительства Москвы</span> · Постановление Правительства Москвы · от 8.12.26 · 3323-ПП</div>
+  
+  <div class="card-tags">ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article>
+<article id="document-2" class="card card-moscow">
+  <div class="card-top">
+    <span class="tag tag-moscow">КонсультантПлюс (Москва)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=451281">О внесении изменений в правовые акты города Москвы</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Внесены изменения в постановления Правительства Москвы от 23 декабря 2015 г. N 945-ПП, от 22 сентября 2020 г. N 1557-ПП, от 21 декабря 2021 г. N 2150-ПП, от 21 декабря 2021 г. N 2151-ПП и от 21 декабря 2021 г. N 2152-ПП, утверждающие нормативы градостроительного проектирования города Москвы в различных областях. Все изменения носят однотипный характер и корректируют формулировки о применении и соблюдении требований и норм правовых актов Российской Федерации и города Москвы в части регулирования градостроительной деятельности в соответствующей области, а также требований технических регламентов, межгосударственных и национальных стандартов и сводов правил.</p></details></div>
+  <div class="card-meta"><span class="kind">Постановление Правительства Москвы</span> · Постановление Правительства Москвы · от 8.12.26 · 3302-ПП</div>
+  
+  <div class="card-tags">ХОЗЯЙСТВЕННАЯ ДЕЯТЕЛЬНОСТЬ</div>
+</article></div>
+</section>
+<section class="group is-federal" id="section-2">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">2</span></div>
+<div class="cards"><article id="document-3" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551849/">&quot;Методические рекомендации Банка России по обеспечению безопасности использования стороннего программного обеспечения финансовых организаций&quot; (утв. Банком России 27.11.2026 N 8-МР)</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Банком России утверждены Методические рекомендации по обеспечению безопасности использования стороннего программного обеспечения финансовых организаций Методические рекомендации разработаны в целях обеспечения информационной безопасности при использовании стороннего программного обеспечения (далее - ПО) и его компонентов банками, иными кредитными организациями, некредитными финансовыми организациями, саморегулируемыми организациями в сфере финансового рынка, субъектами национальной платежной системы, лицами, оказывающими профессиональные услуги на финансовом рынке, саморегулируемыми организациями в сфере оказания профессиональных услуг на финансовом рынке, и не регламентируют проведение функционального тестирования ПО. Документ предлагается применять вне зависимости от места размещения информационной инфраструктуры финансовых организаций (например, собственные объекты информационной инфраструктуры или объекты информационной инфраструктуры, размещенные в сторонней организации, имеющей соответствующую лицензию). Предусмотрено, что методические рекомендации не применяются в отношении следующего стороннего ПО: ПО или его отдельных компонентов, имеющих сертификат соответствия ФСТЭК Росс</p></details></div>
+  <div class="card-meta"><span class="kind">документ</span> · Российская Федерация · от 18.12.26</div>
+  
+  <div class="card-tags">СВЯЗЬ. ИНФОРМАЦИЯ И ИНФОРМАТИЗАЦИЯ</div>
+</article>
+<article id="document-4" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_551847/">О внесении изменений в некоторые акты Правительства Российской Федерации</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Внесены изменения в акты Правительства РФ в сфере электроэнергетики Поправками предусматриваются в том числе: соразмерное продление сроков подключения при нарушении сроков внесения платы за технологическое присоединение, прекращение договора после 90 календарных дней просрочки оплаты с компенсацией фактических затрат сетевой организации заявителем; возможность присоединения к ЕНЭС на уровне напряжения до 110 кВ энергопринимающих устройств объектов связи, средств теле- и радиовещания максимальной мощностью не более 150 кВт включительно; исключение необходимости получения разрешения на допуск в эксплуатацию объектов электросетевого хозяйства классом напряжения до 20 кВ включительно; определение стоимости мероприятий по технологическому присоединению (льготной ставки за 1 кВт запрашиваемой максимальной мощности) на основании понесенных сетевой организацией фактических затрат; увеличение с 10 дней до 20 рабочих дней срока возмещения заявителем расходов, понесенных сетевой организацией в ходе выполнения мероприятий по подготовке индивидуальных технических условий и разработке проектной документации, при технологическом присоединении по индивидуальному проекту к объектам ЕНЭС; исключение</p></details></div>
+  <div class="card-meta"><span class="kind">Постановление Правительства РФ</span> · Постановление Правительства РФ · от 15.12.26 · 1734</div>
+  
+  <div class="card-tags">ПРОМЫШЛЕННОСТЬ</div>
+</article></div>
+</section>
+<section class="group" id="section-3">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">3</span></div>
+<div class="ledger"><div id="document-5" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/174050">
+  <span class="ledger-date">опубл. 18.12.26</span>
+  <span class="ledger-title">О внесении изменений в приказы Федеральной службы государственной регистрации, кадастра и картографии от 6 августа 2020 г. № П/0286 и от 14 июня 2022 г. № П/0225</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Проект Росреестра уточняет требования к заявлению об исправлении ошибок кадастровой стоимости, добавляя форматы JPG, JPEG и ZIP. Также меняется состав приложения к отчёту о кадастровой оценке, содержащего сведения ограниченного доступа, включая исходные данные и тематические карты.</p></details></div>
+</div>
+<div id="document-6" class="ledger-item">
+<a class="ledger-row" href="http://publication.pravo.gov.ru/document/0001202612180005">
+  <span class="ledger-date">опубл. 18.12.26</span>
+  <span class="ledger-title">Приказ Федерального агентства по управлению государственным имуществом от 15.12.2026 № 183 &quot;Об утверждении Административного регламента Федерального агентства по управлению государственным имуществом по предоставлению государственной услуги &quot;Выдача разрешения на использование земель или земельных участков, находящихся в собственности Российской Федерации, без предоставления земельных участков и установления сервитута, публичного сервитута в случаях, предусмотренных пунктом 1 статьи 39.34 Земельного кодекса Российской Федерации&quot;</span>
+  <span class="ledger-src">pravo.gov.ru</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Росимущество утвердило регламент выдачи разрешения на использование федеральных земель без предоставления участка и установления сервитута. Регламент определяет порядок предоставления услуги, документы и основания отказа. Официальный PDF представляет собой скан, поэтому детали следует сверить с оригиналом. </p></details><span class="badge-review">⚠ требует проверки</span></div>
+</div>
+<div id="document-7" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=451328">
+  <span class="ledger-date">от 10.12.26</span>
+  <span class="ledger-title">Об утверждении предмета охраны объекта культурного наследия регионального значения (ансамбля)</span>
+  <span class="ledger-src">КонсультантПлюс (Москва)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Утвержден предмет охраны объекта культурного наследия регионального значения (ансамбля) &quot;Ансамбль памятника архитектуры XIX века&quot;, расположенного по адресу: г. Москва, вн.тер.г. м.о. Тверской, Селезневская ул., д. 11, стр. 2, стр. 3, стр. 3А.</p></details></div>
+</div></div>
+</section>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+</div>
+</div>
+<section style="padding:1em"><h2>НСПД — изменения федерального законодательства</h2>
+<p>Новые значимые изменения не подтверждены по доступным материалам. Проверка неполная: официальные карточки и сайт Росреестра не открылись, новые таблицы поправок не проверены.</p>
+<ul><li><a href="https://sozd.duma.gov.ru/bill/34171-9">№ 34171-9</a> меняет статью 23 закона № 431-ФЗ в части защиты пространственных данных. По <a href="https://base.garant.ru/411686529/">тексту проекта</a> исключение предусмотрено для государственных и муниципальных ИС. По <a href="https://rusyaev.ai/monitoring/bill-34171-9">вторичному источнику</a> отзывы запрошены до 13 января 2027 года.</li>
+<li><a href="https://sozd.duma.gov.ru/bill/1336438-8">№ 1336438-8</a> касается планирования картографических работ. <a href="https://docs.cntd.ru/document/1321325733">Постановление о первом чтении</a> датировано 11 ноября. Последующая редакция не подтверждена.</li></ul>
+<p>Проект об обязательном использовании НСПД по аналогии с ЕГРН не идентифицирован. ДИТ рекомендуется проверить актуальную редакцию № 34171-9 и применимость исключения к АИС «Цифровой двойник» до направления позиции в ответственный комитет. Ограничения обмена данными и затраты на доработку возможны при изменении исключения, подтверждённых расходов нет. Срок и канал направления замечаний следует сверить с официальной карточкой.</p></section>
+<section style="padding:1em"><h2>Доступность источников</h2><p>Сбор завершён без зарегистрированных ошибок: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru, consultant.ru-md, consultant.ru-fd. Это результат работы сборщика, полнота выдачи независимо не подтверждена. Карточки двух законопроектов, сайт Росреестра и страницы mos.ru отдельно недоступны.</p></section>
+<script>
+    (() => {
+      const button = document.getElementById('compact-toggle');
+      const notes = [...document.querySelectorAll('details.long-annotation')];
+      if (!button || !notes.length) { if (button) button.hidden = true; return; }
+      function sync() {
+        button.setAttribute('aria-pressed', String(notes.every(note => !note.open)));
+      }
+      button.addEventListener('click', () => {
+        const collapse = notes.some(note => note.open);
+        notes.forEach(note => { note.open = !collapse; });
+        sync();
+      });
+      notes.forEach(note => note.addEventListener('toggle', sync));
+    })();
+    </script>
