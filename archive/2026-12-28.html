@@ -1,0 +1,530 @@
+<style>
+    .issue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .issue-nav a{border:1px solid #b9ccc6;border-radius:20px;padding:5px 12px;color:#17594d;text-decoration:none}
+    .issue-panel{background:#edf4f0;border:1px solid #c9ded4;border-radius:14px;padding:16px 20px;margin:18px 0}
+    .issue-panel h2{margin:0 0 8px;font-size:1.2rem}.issue-panel ul{padding-left:20px;margin:8px 0}
+    .issue-panel li{margin:8px 0}.issue-panel p{margin:4px 0}.issue-panel small{color:#536763}
+    .dit-action{border-left:3px solid #26765c;padding:8px 12px;background:#edf4f0;border-radius:4px}
+    [id^="document-"],[id^="section-"],#dit-overview{scroll-margin-top:16px}
+    .issue-nav a:focus-visible,.issue-panel a:focus-visible{outline:2px solid #12605d;outline-offset:3px}
+    .compact-control{display:flex;justify-content:flex-end;margin:12px 0}
+    #compact-toggle{font:inherit;border:1px solid #b9ccc6;border-radius:20px;padding:6px 14px;background:white;color:#17594d;cursor:pointer}
+    #compact-toggle[aria-pressed="true"]{background:#17594d;color:white}
+    .long-annotation summary{cursor:pointer;color:#17594d;font-size:.85em}
+    .long-annotation .when-closed,.long-annotation[open] .when-closed{display:none}
+    .long-annotation:not([open]) .when-closed{display:inline}
+    .long-annotation:not([open]) .when-open{display:none}
+    .long-annotation p{margin:8px 0}.annotation-wrap .badge{display:inline-block}
+    </style><meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ">
+
+
+<title>Вестник ГрК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">28 декабря 2026, 09:59 &middot; окно поиска с 23 декабря 2026</div>
+<div class="rule"></div><div class="compact-control"><button type="button" id="compact-toggle" aria-pressed="false">Компактный режим</button></div><nav class="issue-nav" aria-label="Разделы выпуска"><a href="#dit-overview">Для ДИТ</a><a href="#section-1">Москва</a><a href="#section-2">Федеральный уровень</a><a href="#section-3">Смежные темы</a></nav><section class="issue-panel"><h2>Главное за день</h2><ul><li><a href="#document-1">Об определении государственного судебно-экспертного учреждения Министерства строительства и жилищно-коммунального хозяйства Российской Федерации</a></li><li><a href="#document-2">Об установлении в 2027 году возможности подтверждения пригодности для применения в строительстве новых материалов, изделий, конструкций и технологий, применение которых в строительстве не регламентировано действующими строительными нормами и правилами, национальными стандартами и другими нормативными документами, техническим свидетельством подведомственного Министерству строительства и жилищно-коммунального хозяйства Российской Федерации федерального автономного учреждения</a></li><li><a href="#document-3">О внесении изменения в постановление Правительства Российской Федерации от 14 декабря 2023 г. N 2153</a></li></ul><small>Подборка по отметкам ДИТ и срокам обсуждений.</small></section><section class="issue-panel" id="dit-overview"><h2>Для ДИТ</h2><p>Документов с отметкой ДИТ в выпуске нет.</p></section>
+<div class="stats">
+<div><div class="stat-num">290</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">4</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">7</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow" id="section-1">
+<div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
+<div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
+</section>
+<section class="group is-federal" id="section-2">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">4</span></div>
+<div class="cards"><article id="document-1" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 21 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/174251">Об определении государственного судебно-экспертного учреждения Министерства строительства и жилищно-коммунального хозяйства Российской Федерации</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Минстрой предлагает определить подведомственный ЦНИИП Минстроя государственным судебно-экспертным учреждением для организации и проведения экспертиз по вопросам строительства, архитектуры, градостроительства (кроме территориального планирования) и ЖКХ. Проект устанавливает статус учреждения и не меняет порядок работы городских информационных систем.</p></details></div>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 25.12.26 · 01/02/12-26/00174251</div>
+  
+  <div class="card-tags">строительно-техническая экспертиза</div>
+</article>
+<article id="document-2" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 21 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/174236">Об установлении в 2027 году возможности подтверждения пригодности для применения в строительстве новых материалов, изделий, конструкций и технологий, применение которых в строительстве не регламентировано действующими строительными нормами и правилами, национальными стандартами и другими нормативными документами, техническим свидетельством подведомственного Министерству строительства и жилищно-коммунального хозяйства Российской Федерации федерального автономного учреждения</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Проект разрешает в 2027 году подтверждать пригодность новых, пока не урегулированных строительными нормами материалов, изделий, конструкций и технологий техническим свидетельством подведомственного Минстрою федерального центра. Это касается оценки строительной продукции и технологий, а не цифровых требований к проектированию или городским системам.</p></details></div>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 25.12.26 · 01/02/12-26/00174236</div>
+  
+  <div class="card-tags">подтверждение пригодности; для применения в строительстве</div>
+</article>
+<article id="document-3" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_552590/">О внесении изменения в постановление Правительства Российской Федерации от 14 декабря 2023 г. N 2153</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>До 1 января 2028 г. продлевается действие Правил распоряжения находящейся в собственности Российской Федерации древесиной, которая получена в ходе строительства, реконструкции, эксплуатации линейных объектов, утвержденных Постановлением Правительства РФ от 14.12.2023 N 2153 Настоящие Правила устанавливают порядок передачи древесины в виде необработанных лесоматериалов Минобороны России (его территориальному органу) в целях обеспечения потребностей Вооруженных Сил РФ, других войск, воинских формирований и органов, в том числе для создания и дооборудования фортификационных сооружений.</p></details></div>
+  <div class="card-meta"><span class="kind">Постановление Правительства РФ</span> · Постановление Правительства РФ · от 23.12.26 · 1775</div>
+  
+  <div class="card-tags">ОКРУЖАЮЩАЯ ПРИРОДНАЯ СРЕДА И ПРИРОДНЫЕ РЕСУРСЫ</div>
+</article>
+<article id="document-4" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_552664/">Об утверждении Административного регламента Министерства энергетики Российской Федерации по предоставлению государственной услуги</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Утвержден административный регламент Минэнерго России по предоставлению государственной услуги &quot;Принятие решения о подготовке или об отмене решения о подготовке документации по планировке территории, предназначенной для размещения объектов энергетики и трубопроводного транспорта федерального значения&quot; Административный регламент устанавливает порядок и стандарт предоставления указанной государственной услуги в соответствии с категориями (признаками) заявителей, сведения о которых размещаются в ФГИС &quot;Федеральный реестр государственных и муниципальных услуг (функций)&quot; и на едином портале госуслуг. Настоящий приказ действует до 31 августа 2030 г.</p></details></div>
+  <div class="card-meta"><span class="kind">Приказ Минэнерго России</span> · Приказ Минэнерго России · от 7.09.26 · 1038</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article></div>
+</section>
+<section class="group" id="section-3">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">7</span></div>
+<div class="ledger"><div id="document-5" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552630/">
+  <span class="ledger-date">от 25.12.26</span>
+  <span class="ledger-title">&lt;Информация&gt; ФНС России &quot;С 2027 года вводятся изменения в части налогообложения имущества различных видов&quot;</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>ФНС информирует об изменениях в порядке налогообложения имущества с 2027 года Так, в частности, отмечено следующее. Для организаций: начиная с авансовых платежей за I квартал 2027 года не нужно подавать уведомления по транспортному налогу и налогу на недвижимость, исчисляемому из кадастровой стоимости. Их уплата осуществляется на основании сообщений налогового органа. При этом срок уплаты продлевается на один месяц. Ряд налоговых льгот будет применяться проактивно. Для физических лиц: с учетом расширения межведомственного взаимодействия проактивно будут применяться льготы на спецавтомобили для инвалидов, а также льготы для отдельных категорий налогоплательщиков. Начиная с исчисления налога за 2026 год правила 10% ограничения роста налога на недвижимость будут применяться даже при изменении характеристик объекта (исключение - рост стоимости из-за изменения площади, назначения, категории земли или вида разрешенного использования).</p></details></div>
+</div>
+<div id="document-6" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552592/">
+  <span class="ledger-date">от 25.12.26</span>
+  <span class="ledger-title">Распоряжение Правительства РФ от 23.12.2026 N 4049-р &lt;О внесении изменений в распоряжение Правительства РФ от 16.11.2021 N 3214-р&gt;</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Расширен перечень видов судебных экспертиз, проводимых исключительно государственными судебно-экспертными организациями В указанный перечень включены судебные экспертизы по определению рыночной стоимости объектов недвижимости и землеустройства по делам, связанным с отчуждением из государственной или муниципальной собственности недвижимости, арендуемой субъектами МСП: судебная строительно-техническая экспертиза, судебная землеустроительная экспертиза и судебная экономическая экспертиза.</p></details></div>
+</div>
+<div id="document-7" class="ledger-item">
+<a class="ledger-row" href="https://sozd.duma.gov.ru/bill/66642-9">
+  <span class="ledger-date">внесён 24.12.26</span>
+  <span class="ledger-title">О внесении изменений в Жилищный кодекс Российской Федерации и статью 12-1 Федерального закона &quot;О государственной социальной помощи&quot;</span>
+  <span class="ledger-src">Госдума (СОЗД)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Депутаты предлагают ввести ежегодную компенсацию части фактических расходов на коммунальные услуги для пенсионеров, единственных родителей несовершеннолетних и семей с детьми-инвалидами. Проект задаёт условия и расчёт выплаты и поручает её назначение и выплату территориальным органам Социального фонда; цифровые системы ДИТ Москвы не затрагиваются.</p></details></div>
+</div>
+<div id="document-8" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552733/">
+  <span class="ledger-date">от 24.12.26</span>
+  <span class="ledger-title">Об установлении почетного звания</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Установлено почетное звание &quot;Заслуженный реставратор Российской Федерации&quot; Почетное звание &quot;Заслуженный реставратор Российской Федерации&quot; присваивается высокопрофессиональным специалистам в области сохранения объектов культурного наследия (памятников истории и культуры) народов РФ и реставрации предметов, имеющих историческое, художественное, научное или культурное значение, за личные заслуги: в сохранении объектов культурного наследия, в том числе особо ценных объектов культурного наследия, и (или) реставрации предметов, имеющих историческое, художественное, научное или культурное значение; в разработке, внедрении и применении современных технологий и материалов, которые обеспечивают высокое качество работ по сохранению объектов культурного наследия и (или) реставрации предметов, имеющих историческое, художественное, научное или культурное значение; в сохранении и развитии традиций отечественной школы реставрации; в подготовке квалифицированных кадров в области сохранения объектов культурного наследия и реставрации предметов, имеющих историческое, художественное, научное или культурное значение. Почетное звание &quot;Заслуженный реставратор Российской Федерации&quot; присваивается, как прав</p></details></div>
+</div>
+<div id="document-9" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552632/">
+  <span class="ledger-date">от 24.12.26</span>
+  <span class="ledger-title">По делу о проверке конституционности частей 6, 10 и 13 статьи 22 Федерального закона</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Конституционный Суд: отсутствие в законодательстве дифференциации объектов дорожного сервиса для целей возложения на их владельцев обязанности осуществить за свой счет обустройство подъездов, съездов и примыканий, стоянок и мест остановки транспортных средств, переходно-скоростных полос к таким объектам влечет ограничение свободы экономической деятельности и нарушение баланса прав и обязанностей субъектов хозяйственной деятельности Не соответствующей Конституции РФ признана часть 10 статьи 22 Федерального закона &quot;Об автомобильных дорогах и о дорожной деятельности в Российской Федерации и о внесении изменений в отдельные законодательные акты Российской Федерации&quot; в той мере, в какой данная норма, возлагая обязанность по строительству, реконструкции, капитальному ремонту, ремонту и содержанию подъездов, съездов и примыканий, стоянок и мест остановки транспортных средств, переходно-скоростных полос на владельцев объектов дорожного сервиса, не вводит дифференцированных критериев исполнения этой обязанности с учетом конкретных характеристик объектов, присоединяемых к автомобильной дороге. Федеральному законодателю надлежит внести в действующее законодательство необходимые изменения. Впр</p></details></div>
+</div>
+<div id="document-10" class="ledger-item">
+<a class="ledger-row" href="https://duma.mos.ru/ru/38/adopted_documents/12450">
+  <span class="ledger-date">принят 23.12.26</span>
+  <span class="ledger-title">О Законе города Москвы «О внесении изменений в статью 4 Закона города Москвы от 1 ноября 2006 года № 54 «О стандартах города Москвы, применяемых при определении прав граждан на предоставление субсидий на оплату жилого помещения и коммунальных услуг» и статьи 7 и 79 Закона города Москвы от 27 января 2010 года № 2 «Основы жилищной политики города Москвы»</span>
+  <span class="ledger-src">Мосгордума</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Постановление Мосгордумы относится к закону о городских стандартах для расчёта права на жилищные субсидии и к Основам жилищной политики Москвы. По заголовку карточки нельзя достоверно установить содержание принятого изменения; вложение с текстом не загрузилось. </p></details><span class="badge-review">⚠ требует проверки</span></div>
+</div>
+<div id="document-11" class="ledger-item">
+<a class="ledger-row" href="https://duma.mos.ru/ru/38/adopted_documents/12449">
+  <span class="ledger-date">принят 23.12.26</span>
+  <span class="ledger-title">О проекте закона города Москвы «О внесении изменений в статью 4 Закона города Москвы от 1 ноября 2006 года № 54 «О стандартах города Москвы, применяемых при определении прав граждан на предоставление субсидий на оплату жилого помещения и коммунальных услуг» и статьи 7 и 79 Закона города Москвы от 27 января 2010 года № 2 «Основы жилищной политики города Москвы»</span>
+  <span class="ledger-src">Мосгордума</span>
+</a>
+<p class="ledger-annotation">Постановление Мосгордумы касается проекта изменений городских правил расчёта жилищных субсидий и Основ жилищной политики Москвы. Точный предмет и итог по карточке установить нельзя: прикреплённый документ вернул отказ в доступе. <span class="badge-review">⚠ требует проверки</span></p>
+</div></div>
+</section>
+<section class="group" id="nspd"><div class="group-head"><h2>НСПД — изменения федерального законодательства</h2></div>
+<p><strong>НСПД: новых значимых изменений с 25.12 не выявлено по доступным материалам.</strong> Проект об обязательности использования НСПД, о котором сообщалось на ВКС Росреестра, не идентифицирован.</p>
+<p><strong>Приоритетный для наблюдения проект № 34171-9.</strong> Правительство РФ предлагает дополнить статью 12 Закона № 218-ФЗ запретом на сторонние сервисы кадастровых карт, а статью 23 Закона № 431-ФЗ — запретами на использование пространственных данных, полученных с нарушением установленных порядков, и на создание ПО для доступа к таким данным. Проект не вводит обязательность использования НСПД. Его часть 9 прямо исключает государственные и муниципальные информационные системы и разработанное органами власти ПО для госуслуг и публичных полномочий из запрета на создание ПО для доступа к данным, однако запрет части 8 на использование неправомерно полученных данных сформулирован отдельно и этой оговоркой не снят. Это может затронуть городские ГИС, включая АИС «Цифровой двойник», если происхождение отдельных слоёв или основание их использования не подтверждено; такой риск пока условный.</p>
+<p>Разработчик — Правительство РФ; проект внесён 13.11.2026. По последним доступным сведениям, он находится на предварительном рассмотрении, отзывы — до 13.01.2027, ориентир программы — февраль 2027; новых стадии или редакции с 25.12 не подтверждено. Рекомендуется до срока проверить с владельцами городских систем правовые основания получения и использования пространственных слоёв. Поправки в акты Москвы пока не обоснованы; направлять замечания стоит при выявлении конкретной коллизии. Срок и канал подачи нужно перепроверить по официальной карточке, которая сегодня не открылась.</p>
+<p><strong>Проект № 1336438-8</strong> (Правительство РФ, изменение Закона № 431-ФЗ о планировании картографических работ) остаётся в стадии после первого чтения 11.11.2026; первоначальный срок поправок истёк 25.11.2026. Официальная карточка и актуальный пакет поправок недоступны, поэтому наличие позднейшей редакции не подтверждено. Из доступной редакции прямое изменение статьи 18.1 и обязательное применение НСПД не следуют.</p>
+<p><strong>Источники по НСПД:</strong> regulation.gov.ru — сбор без ошибок, целевой поиск без нового значимого проекта; sozd.duma.gov.ru — прямые карточки недоступны, использованы ранее зафиксированные стадии и доступные индексируемые материалы; publication.pravo.gov.ru — ежедневный сбор без ошибок, полнота целевой проверки по 431-ФЗ не подтверждена; Росреестр — недоступен. Поэтому отсутствие изменений по последним трём каналам не утверждается.</p></section>
+<p><strong>Статус семи источников:</strong> regulation.gov.ru — проверен, 2 новых проекта; duma.mos.ru — проверен, 2 постановления, вложения вернули 403; publication.pravo.gov.ru — сбор без ошибок, новых подходящих записей нет; sozd.duma.gov.ru — проверен, 1 новый проект, его PDF прочитан; government.ru — сбор без ошибок, новых подходящих записей нет; consultant.ru-md — сбор без ошибок, новых записей нет; consultant.ru-fd — проверен, 6 новых документов. Всего по сводке сборщика ошибок нет. mos.ru отдельно проверить браузером не удалось: браузер в среде недоступен.</p>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+</div>
+</div>
+<script>
+    (() => {
+      const button = document.getElementById('compact-toggle');
+      const notes = [...document.querySelectorAll('details.long-annotation')];
+      if (!button || !notes.length) { if (button) button.hidden = true; return; }
+      function sync() {
+        button.setAttribute('aria-pressed', String(notes.every(note => !note.open)));
+      }
+      button.addEventListener('click', () => {
+        const collapse = notes.some(note => note.open);
+        notes.forEach(note => { note.open = !collapse; });
+        sync();
+      });
+      notes.forEach(note => note.addEventListener('toggle', sync));
+    })();
+    </script>
