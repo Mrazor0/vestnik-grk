@@ -1,0 +1,652 @@
+<style>
+    .issue-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .issue-nav a{border:1px solid #b9ccc6;border-radius:20px;padding:5px 12px;color:#17594d;text-decoration:none}
+    .issue-panel{background:#edf4f0;border:1px solid #c9ded4;border-radius:14px;padding:16px 20px;margin:18px 0}
+    .issue-panel h2{margin:0 0 8px;font-size:1.2rem}.issue-panel ul{padding-left:20px;margin:8px 0}
+    .issue-panel li{margin:8px 0}.issue-panel p{margin:4px 0}.issue-panel small{color:#536763}
+    .dit-action{border-left:3px solid #26765c;padding:8px 12px;background:#edf4f0;border-radius:4px}
+    [id^="document-"],[id^="section-"],#dit-overview{scroll-margin-top:16px}
+    .issue-nav a:focus-visible,.issue-panel a:focus-visible{outline:2px solid #12605d;outline-offset:3px}
+    .compact-control{display:flex;justify-content:flex-end;margin:12px 0}
+    #compact-toggle{font:inherit;border:1px solid #b9ccc6;border-radius:20px;padding:6px 14px;background:white;color:#17594d;cursor:pointer}
+    #compact-toggle[aria-pressed="true"]{background:#17594d;color:white}
+    .long-annotation summary{cursor:pointer;color:#17594d;font-size:.85em}
+    .long-annotation .when-closed,.long-annotation[open] .when-closed{display:none}
+    .long-annotation:not([open]) .when-closed{display:inline}
+    .long-annotation:not([open]) .when-open{display:none}
+    .long-annotation p{margin:8px 0}.annotation-wrap .badge{display:inline-block}
+    </style><meta name="author" content="Вязов Иван Андреевич"><meta name="last-editor" content="Вязов Иван Андреевич"><meta name="organization" content="ДИТ"><title>Вестник ГрК</title>
+ 
+ 
+ 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EDEFF3;
+  --surface: #FFFFFF;
+  --ink: #1B222C;
+  --ink-2: #545F6E;
+  --ink-3: #8891A0;
+  --line: #D7DCE3;
+  --federal: #33507C;
+  --federal-soft: #E7ECF4;
+  --moscow: #9C3B2E;
+  --moscow-soft: #F4E6E2;
+  --urgent: #B5330F;
+  --urgent-soft: #FBE7E1;
+  --soon: #A9660E;
+  --soon-soft: #FBEEDD;
+  --calm: #3F7A5C;
+  --calm-soft: #E4F0EA;
+  --shadow: 0 1px 2px rgba(27,34,44,0.06), 0 1px 1px rgba(27,34,44,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161C;
+    --surface: #1A212B;
+    --ink: #E7EAEF;
+    --ink-2: #A6AFBC;
+    --ink-3: #78828F;
+    --line: #2B333F;
+    --federal: #7FA0D2;
+    --federal-soft: #202B3D;
+    --moscow: #DE8570;
+    --moscow-soft: #3A2420;
+    --urgent: #F0846A;
+    --urgent-soft: #3B2320;
+    --soon: #E3A75E;
+    --soon-soft: #3A2E18;
+    --calm: #7FC79F;
+    --calm-soft: #1E3128;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161C;
+  --surface: #1A212B;
+  --ink: #E7EAEF;
+  --ink-2: #A6AFBC;
+  --ink-3: #78828F;
+  --line: #2B333F;
+  --federal: #7FA0D2;
+  --federal-soft: #202B3D;
+  --moscow: #DE8570;
+  --moscow-soft: #3A2420;
+  --urgent: #F0846A;
+  --urgent-soft: #3B2320;
+  --soon: #E3A75E;
+  --soon-soft: #3A2E18;
+  --calm: #7FC79F;
+  --calm-soft: #1E3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PT Sans", system-ui, sans-serif;
+  margin: 0;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--federal);
+}
+h1 {
+  font-family: "PT Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.masthead-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.rule {
+  height: 3px;
+  margin: 22px 0 28px;
+  background: linear-gradient(to right, var(--ink) 0 60%, transparent 60%),
+              linear-gradient(to right, var(--ink) 0 60%, transparent 60%);
+  background-size: 100% 1px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.55;
+}
+
+.stats { display: flex; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
+.stat-num {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-label {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+
+section.group { margin-bottom: 44px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 4px solid var(--line);
+  margin-bottom: 16px;
+}
+.group.is-moscow .group-head { border-left-color: var(--moscow); }
+.group.is-federal .group-head { border-left-color: var(--federal); }
+.group-head h2 {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.group-count {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px 14px;
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tag {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tag-federal { color: var(--federal); }
+.tag-moscow { color: var(--moscow); }
+
+.chip {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip-urgent { background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+.chip-soon   { background: var(--soon-soft); color: var(--soon); }
+.chip-open   { background: var(--federal-soft); color: var(--federal); }
+.chip-closed { background: var(--calm-soft); color: var(--calm); }
+.chip-neutral{ background: var(--paper); color: var(--ink-3); }
+
+.card-title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; text-wrap: balance; }
+.card-title a {
+  font-family: "PT Serif", Georgia, serif;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+.card-title a:hover { color: var(--federal); background-image: linear-gradient(var(--federal), var(--federal)); }
+.card-title a:focus-visible { outline: 2px solid var(--federal); outline-offset: 3px; }
+
+.card-annotation {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.card-meta {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.card-tags {
+  margin-top: 8px;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+}
+
+.kind {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.badge-dit-yes {
+  background: var(--calm-soft);
+  color: var(--calm);
+}
+
+.badge-dit-maybe {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.badge-review {
+  display: inline-block;
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--soon-soft);
+  color: var(--soon);
+  margin-left: 8px;
+}
+
+.dit-action {
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.dit-action-amend, .dit-action-new_act {
+  background: var(--moscow-soft);
+  color: var(--moscow);
+  font-weight: 600;
+}
+.dit-action-unclear {
+  background: var(--soon-soft);
+  color: var(--soon);
+}
+
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ledger-item { border-bottom: 1px solid var(--line); }
+.ledger-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.ledger-row:hover .ledger-title { color: var(--federal); }
+.ledger-date {
+  font-family: "PT Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-title {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-src, .ledger-change {
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.ledger-change s { color: var(--ink-3); }
+.ledger-annotation {
+  margin: 0 4px 10px 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  font-family: "PT Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: "PT Sans Narrow", system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer .warn { color: var(--urgent); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  .stats { gap: 18px; }
+  .ledger-row { grid-template-columns: 92px 1fr; }
+  .ledger-src, .ledger-change { display: none; }
+}
+</style>
+<div class="page">
+<div class="eyebrow">Мониторинг НПА · градостроительство</div>
+<h1>Вестник ГрК</h1>
+<div class="masthead-meta">30 декабря 2026, 12:35 &middot; окно поиска с 27 декабря 2026</div>
+<div class="rule"></div><div class="compact-control"><button type="button" id="compact-toggle" aria-pressed="false">Компактный режим</button></div><nav class="issue-nav" aria-label="Разделы выпуска"><a href="#dit-overview">Для ДИТ</a><a href="#section-1">Москва</a><a href="#section-2">Федеральный уровень</a><a href="#section-3">Смежные темы</a></nav><section class="issue-panel"><h2>Главное за день</h2><ul><li><a href="#document-1">О внесении изменения в пункт 4 порядка изменения цены контракта, предметом которого может быть одновременно подготовка проектной документации и (или) выполнение инженерных изысканий, выполнение работ по строительству, реконструкции и (или) капитальному ремонту объекта капитального строительства, цены такого контракта, заключаемого с единственным поставщиком (подрядчиком, исполнителем), в случаях, предусмотренных подпунктом «а» пункта 1 и пунктом 2 части 62 статьи 112 Федерального закона от 5 апреля 2013 г. № 44-ФЗ «О контрактной системе в сфере закупок товаров, работ, услуг для обеспечения государственных и муниципальных нужд», утвержденного приказом Минстроя России от 21 августа 2023 г. № 604/пр</a></li><li><a href="#document-2">О внесении изменения в Методику определения сметной стоимости строительства, реконструкции, капитального ремонта, сноса объектов капитального строительства, работ по сохранению объектов культурного наследия (памятников истории и культуры) народов Российской Федерации на территории Российской Федерации, утвержденную приказом Министерства строительства и жилищно-коммунального хозяйства Российской Федерации от 4 августа 2020 г. № 421/пр</a></li><li><a href="#document-3">О внесении изменений в Методику определения дополнительных затрат при производстве работ в зимнее время, утвержденную приказом Министерства строительства и жилищно-коммунального хозяйства Российской Федерации от 25 мая 2021 г. № 325/пр</a></li></ul><small>Подборка по отметкам ДИТ и срокам обсуждений.</small></section><section class="issue-panel" id="dit-overview"><h2>Для ДИТ</h2><p>Документов с отметкой ДИТ в выпуске нет.</p></section>
+<div class="stats">
+<div><div class="stat-num">277</div><div class="stat-label">проверено документов</div></div>
+<div><div class="stat-num">9</div><div class="stat-label">новых профильных</div></div>
+<div><div class="stat-num">15</div><div class="stat-label">смежных тем</div></div>
+<div><div class="stat-num">0</div><div class="stat-label">сменили стадию</div></div>
+</div>
+<section class="group is-moscow" id="section-1">
+<div class="group-head"><h2>Москва</h2><span class="group-count">0</span></div>
+<div class="empty-state">Новых проектов и актов по Москве за этот период нет.</div>
+</section>
+<section class="group is-federal" id="section-2">
+<div class="group-head"><h2>Федеральный уровень</h2><span class="group-count">9</span></div>
+<div class="cards"><article id="document-1" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 25 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/174328">О внесении изменения в пункт 4 порядка изменения цены контракта, предметом которого может быть одновременно подготовка проектной документации и (или) выполнение инженерных изысканий, выполнение работ по строительству, реконструкции и (или) капитальному ремонту объекта капитального строительства, цены такого контракта, заключаемого с единственным поставщиком (подрядчиком, исполнителем), в случаях, предусмотренных подпунктом «а» пункта 1 и пунктом 2 части 62 статьи 112 Федерального закона от 5 апреля 2013 г. № 44-ФЗ «О контрактной системе в сфере закупок товаров, работ, услуг для обеспечения государственных и муниципальных нужд», утвержденного приказом Минстроя России от 21 августа 2023 г. № 604/пр</a></h3>
+  <p class="card-annotation">Проект продлевает до конца 2027 года применение порядка изменения цены отдельных строительных контрактов, заключенных с единственным поставщиком. Меняется только год в сноске к пункту 4 приказа Минстроя № 604/пр.</p>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 29.12.26 · 01/02/12-26/00174328</div>
+  
+  <div class="card-tags">единственный поставщик; государственный контракт; единственный поставщик (подрядчик, исполнитель); закон о закупках</div>
+</article>
+<article id="document-2" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 25 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/174327">О внесении изменения в Методику определения сметной стоимости строительства, реконструкции, капитального ремонта, сноса объектов капитального строительства, работ по сохранению объектов культурного наследия (памятников истории и культуры) народов Российской Федерации на территории Российской Федерации, утвержденную приказом Министерства строительства и жилищно-коммунального хозяйства Российской Федерации от 4 августа 2020 г. № 421/пр</a></h3>
+  <p class="card-annotation">Проект продлевает действие Методики определения сметной стоимости строительства и связанных работ до 31 декабря 2027 года. Новых правил расчета смет он не вводит.</p>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 29.12.26 · 01/02/12-26/00174327</div>
+  
+  <div class="card-tags">Методика; сметная стоимость </div>
+</article>
+<article id="document-3" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">regulation.gov.ru</span>
+    <span class="chip chip-open">общественные обсуждения до 25 января 2027</span>
+  </div>
+  <h3 class="card-title"><a href="https://regulation.gov.ru/projects/174323">О внесении изменений в Методику определения дополнительных затрат при производстве работ в зимнее время, утвержденную приказом Министерства строительства и жилищно-коммунального хозяйства Российской Федерации от 25 мая 2021 г. № 325/пр</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>В методику дополнительных затрат при зимних работах добавляется отдельная строка для мостов, путепроводов и эстакад на высокоскоростной железнодорожной магистрали. Для указанного монтажа железобетонных пролетов предусмотрен коэффициент 2,70.</p></details></div>
+  <div class="card-meta"><span class="kind">проект</span> · Минстрой России · опубликован 29.12.26 · 01/02/12-26/00174323</div>
+  
+  <div class="card-tags">Методика</div>
+</article>
+<article id="document-4" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_553018/">О внесении изменений в отдельные законодательные акты Российской Федерации</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Подписан закон о продлении антикризисных мер Речь идет в том числе о мерах в строительстве, градостроительной деятельности, статистике, здравоохранении, гражданской авиации и других. В частности, предусмотрено, что организации общепита, которые продают в розницу вино, крепленые и игристые вина, должны будут иметь и указывать в меню или винной карте вина, полностью изготовленные из винограда, выращенного в России. Доля таких наименований вин должна составлять не менее 20% от всех наименований вин в меню или карте. Правительство РФ может повышать или понижать указанную долю: выше - не более 70% на территории страны, ниже - не менее 15% на территории страны, региона или нескольких регионов. С 1 января 2027 года предусмотрена отсрочка по исполнительным документам, выданным на основании судебных решений, вступивших в силу с 1 января 2023 года по 31 декабря 2026 года. Речь идет о взыскании с застройщиков неустойки, штрафов, пеней и других санкций по договорам долевого строительства. Отсрочка касается требований, не исполненных к 31 декабря 2026 года полностью или частично, и действует до 30 июня 2029 года включительно. Если суд присуждает участнику долевого строительства компенсацию расх</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 28.12.26 · 426-ФЗ</div>
+  
+  <div class="card-tags">АНТИКРИЗИСНЫЕ МЕРЫ</div>
+</article>
+<article id="document-5" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_553001/">О внесении изменений в отдельные федеральные конституционные законы</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Продлено действие временных норм, направленных на интеграцию новых субъектов РФ в правовую систему Российской Федерации Принятым законом продлены особенности признания на территории РФ ранее выданных разрешительных документов (лицензий, аттестатов, свидетельств и пр.), регулирования отношений в сфере градостроительной деятельности, использования и охраны недр, электроэнергетики, в том числе в области государственного регулирования цен (тарифов) и т.д. Федеральный конституционный закон вступает в силу с 1 января 2027 года.</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный конституционный закон</span> · Федеральный конституционный закон · от 28.12.26 · 10-ФКЗ</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article>
+<article id="document-6" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_552999/">О внесении изменения в Федеральный конституционный закон</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Сохраняется возможность завершения оформления прав на земельные участки и иное имущество в Крыму и Севастополе на основании региональных правовых актов после 1 января 2027 года Установлено, что к правоотношениям, которые возникли до 1 января 2027 года на основании нормативных правовых актов Республики Крым или города федерального значения Севастополя, определяющих особенности регулирования имущественных и земельных отношений, а также отношений в сфере кадастрового учета недвижимости и государственной регистрации прав на недвижимое имущество и сделок с ним, отношений в области градостроительной деятельности, и не были завершены до указанной даты, положения таких нормативных правовых актов применяются до завершения соответствующих правоотношений. Настоящий Федеральный конституционный закон вступает в силу с 1 января 2027 года.</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный конституционный закон</span> · Федеральный конституционный закон · от 28.12.26 · 8-ФКЗ</div>
+  
+  <div class="card-tags">ГРАЖДАНСКОЕ ПРАВО</div>
+</article>
+<article id="document-7" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_553066/">О внесении изменений в статью 55 Градостроительного кодекса Российской Федерации и Федеральный закон</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Закреплена возможность осуществления органом регистрации прав проверки представленных застройщиками технических планов, подготовленных для последующей выдачи разрешений на ввод объектов капитального строительства в эксплуатацию Предусмотрено, что уполномоченный исполнительный орган субъекта РФ вправе заключить с органом регистрации прав соглашение об осуществлении проверки таких технических планов на предмет их соответствия требованиям, предусмотренным Федеральным законом &quot;О государственной регистрации недвижимости&quot;. Указанное соглашение с органом регистрации прав также может быть заключено Госкорпорацией &quot;Росатом&quot; или Госкорпорацией &quot;Роскосмос&quot;. На основании соглашения допускается осуществление органом регистрации прав проверки (в том числе автоматизированной) представленных застройщиками технических планов на предмет их соответствия форме технического плана, требованиям к его подготовке и составу содержащихся в нем сведений, а также наличия или отсутствия оснований для приостановления государственного кадастрового учета и (или) государственной регистрации прав, которые могут быть выявлены до ввода объекта капитального строительства в эксплуатацию. Предварительная проверка осущест</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 28.12.26 · 484-ФЗ</div>
+  
+  <div class="card-tags">ГРАЖДАНСКОЕ ПРАВО</div>
+</article>
+<article id="document-8" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_553026/">О внесении изменений в отдельные законодательные акты Российской Федерации</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>С 1 января 2027 года расширяется перечень объектов, при обеспечении строительства которых ППК &quot;Единый заказчик&quot; будет осуществлять функции госзаказчика и застройщика Предусмотрено, что публично-правовая компания &quot;Единый заказчик в сфере строительства&quot; (далее - единый заказчик) в соответствии с законодательством осуществляет функции госзаказчика гособоронзаказа при обеспечении строительства объектов в рамках выполнения гособоронзаказа в случаях, определенных Федеральным законом от 22.12.2020 N 435-ФЗ. Определены особенности обеспечения единым заказчиком строительства объектов капитального строительства, которые находятся или будут находиться в госсобственности субъектов РФ. Установлены перечни объектов, которые включаются в программу деятельности единого заказчика исключительно по решению Правительства РФ, а также которые не могут быть включены в программу деятельности.</p></details></div>
+  <div class="card-meta"><span class="kind">Федеральный закон</span> · Федеральный закон · от 28.12.26 · 436-ФЗ</div>
+  
+  <div class="card-tags">СТРОИТЕЛЬСТВО</div>
+</article>
+<article id="document-9" class="card card-federal">
+  <div class="card-top">
+    <span class="tag tag-federal">КонсультантПлюс (РФ)</span>
+    <span class="chip chip-neutral">опубликован</span>
+  </div>
+  <h3 class="card-title"><a href="https://www.consultant.ru/document/cons_doc_LAW_552989/">Об утверждении Административного регламента Федеральной службы государственной регистрации, кадастра и картографии по предоставлению государственной услуги</a></h3>
+  <div class="card-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Утвержден административный регламент Росреестра по предоставлению государственной услуги &quot;Ведение единого государственного реестра саморегулируемых организаций оценщиков&quot; Административный регламент устанавливает порядок и стандарт предоставления указанной государственной услуги в соответствии с категориями (признаками) заявителей, сведения о которых размещаются в ФГИС &quot;Федеральный реестр государственных и муниципальных услуг (функций)&quot; и на едином портале госуслуг. Признается утратившим силу приказ Росреестра от 8 декабря 2020 г. N П/0465, которым утвержден аналогичный административный регламент.</p></details></div>
+  <div class="card-meta"><span class="kind">Приказ Росреестра</span> · Приказ Росреестра · от 26.11.26 · П/0515/26</div>
+  
+  <div class="card-tags">КОНСТИТУЦИОННЫЙ СТРОЙ. ОСНОВЫ ГОСУДАРСТВЕННОГО УПРАВЛЕНИЯ</div>
+</article></div>
+</section>
+<section class="group" id="section-3">
+<div class="group-head"><h2>Смежные темы</h2><span class="group-count">15</span></div>
+<div class="ledger"><div id="document-10" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/174330">
+  <span class="ledger-date">опубл. 29.12.26</span>
+  <span class="ledger-title">Об утверждении перечня федеральных бюджетных и автономных учреждений, к которым применяется особый порядок применения коэффициента платной деятельности при расчете субсидии на иные цели в части осуществления расходов на уплату налогов, в качестве объектов налогообложения по которым признается недвижимое имущество, в том числе земельные участки, и особо ценное движимое имущество, созданное за счет бюджетных ассигнований федерального бюджета в рамках реализации мероприятий по созданию сети современных кампусов федерального проекта «Создание сети современных кампусов» национального проекта «Молодежь и дети» и закрепленное за указанными учреждениями на праве оперативного управления</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Проект устанавливает особый порядок расчета субсидии на иные цели для отдельных федеральных учреждений, связанных с созданием сети современных кампусов. Текст проекта получить не удалось; описание основано на карточке портала и названии документа. </p></details><span class="badge-review">⚠ требует проверки</span></div>
+</div>
+<div id="document-11" class="ledger-item">
+<a class="ledger-row" href="https://regulation.gov.ru/projects/174309">
+  <span class="ledger-date">опубл. 29.12.26</span>
+  <span class="ledger-title">О внесении изменений в приказ Федеральной службы государственной регистрации, кадастра и картографии от 30 мая 2025 г. № П/0189/25</span>
+  <span class="ledger-src">regulation.gov.ru</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Проект переносит с 1 января 2027 года на 1 января 2028 года начало и окончание срока наделения ряда федеральных гражданских служащих Росреестра полномочиями государственного регистратора. Он корректирует календарные даты в приказе Росреестра № П/0189/25.</p></details></div>
+</div>
+<div id="document-12" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552994/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О территории опережающего развития Арктической зоны Российской Федерации и других территорий Севера, Сибири и Дальнего Востока Российской Федерации</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Определен правовой режим единой территории опережающего развития Арктической зоны РФ и других территорий Севера, Сибири и Дальнего Востока РФ Под единой территорией опережающего развития (далее - ЕТОР) понимаются сухопутные территории и примыкающие к ним внутренние морские воды и территориальное море РФ, участки континентального шельфа РФ, в пределах которых устанавливаются меры государственной поддержки осуществления предпринимательской деятельности. Целями создания ЕТОР являются привлечение инвестиций, стимулирование реализации новых проектов и обеспечение устойчивого социально-экономического развития Дальневосточного федерального округа и Арктической зоны РФ. Устанавливаются в числе прочего: порядок управления ЕТОР, правовой статус управляющей компании, условия и порядок получения и прекращения статуса резидента ЕТОР, гарантии их прав, требования к инвестиционному проекту, реализуемому на ЕТОР, меры государственной поддержки осуществления резидентами предпринимательской деятельности на указанной территории, в том числе порядок применения ими таможенной процедуры свободной таможенной зоны, особенности возникновения и прекращения прав на земельные участки на ЕТОР, особенности осущ</p></details></div>
+</div>
+<div id="document-13" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553083/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменений в Федеральный закон</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Новшества в регулировании ОЭЗ: повышение уровня управления и новые возможности для бизнеса В частности, уточнены положения, касающиеся порядка осуществления предпринимательской деятельности на территории ОЭЗ. В целях эффективного управления ОЭЗ на региональном уровне органы исполнительной власти субъектов РФ заменены на высшие исполнительные органы субъектов РФ. В то же время по решению высшего исполнительного органа субъекта РФ отдельные полномочия, отнесенные к его компетенции, могут быть переданы органам исполнительной власти субъекта РФ. С 6 до 10 квадратных километров увеличена общая площадь земельных участков, на которой могут создаваться технико-внедренческие ОЭЗ. Земельные участки, находящиеся в государственной или муниципальной собственности и расположенные в границах ОЭЗ, могут предоставляться на праве постоянного (бессрочного) пользования в соответствии с земельным законодательством таможенным органам в целях проведения таможенного контроля, а также государственным или муниципальным образовательным организациям, являющимся бюджетными, автономными учреждениями, бюджетными и автономными научными учреждениями и заключившим соглашения о взаимодействии в сфере развития инфрас</p></details></div>
+</div>
+<div id="document-14" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553008/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменения в статью 63 Федерального закона</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Уполномоченные по правам ребенка в субъектах РФ смогут бесплатно получать сведения из ЕГРН Соответствующие изменения внесены в пункт 8 части 1 статьи 63 Федерального закона от 13 июля 2015 года N 218-ФЗ &quot;О государственной регистрации недвижимости&quot;. Настоящий Федеральный закон вступает в силу с 1 января 2027 года.</p></details></div>
+</div>
+<div id="document-15" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553005/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменений в отдельные законодательные акты Российской Федерации</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Скорректирован порядок оснащения многоквартирных домов индивидуальными приборами учета используемой тепловой энергии Уточнено, что многоквартирные дома, вводимые в эксплуатацию с 1 января 2012 года после осуществления строительства, реконструкции или капитального ремонта, внутридомовая система отопления которых предусматривает подачу теплоносителя к обогревающим элементам отдельного жилого или нежилого помещения такого дома без прохождения теплоносителя через другие помещения этого дома, должны быть дополнительно оснащены индивидуальными приборами учета используемой тепловой энергии. Договоры о техническом обслуживании и ремонте внутридомового газового оборудования и о техническом обслуживании внутриквартирного газового оборудования в многоквартирном доме, о техническом обслуживании внутридомового газового оборудования в жилом доме, заключенные до дня вступления в силу Федерального закона от 31.07.2025 N 308-ФЗ, должны быть приведены в соответствие с положениями Федерального закона &quot;О газоснабжении в Российской Федерации&quot; и Жилищного кодекса РФ (в редакции Закона N 308-ФЗ) не позднее 31 декабря 2027 года. Уточняются сроки вступления в силу отдельных положений Федерального закона от</p></details></div>
+</div>
+<div id="document-16" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553068/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменений в отдельные законодательные акты Российской Федерации</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>С 1 марта 2027 года вступает в силу закон, определяющий особенности осуществления органами публичной власти федеральной территории &quot;Сириус&quot; полномочий в области жилищных отношений В частности, предусмотрено, что от имени федеральной территории &quot;Сириус&quot; (далее - территория) полномочия в области жилищных отношений осуществляют органы публичной власти территории. При этом полномочия органов государственной власти субъектов РФ, органов местного самоуправления, предусмотренные жилищным законодательством, органы публичной власти территории осуществляют в соответствии с ее Уставом в пределах, установленных Федеральным законом &quot;О федеральной территории &quot;Сириус&quot;. Полномочия руководителя органа государственного жилищного надзора субъекта РФ на территории осуществляются заместителем главы администрации, отвечающим за жилищный надзор, по согласованию с уполномоченным Правительством РФ федеральным органом исполнительной власти. Порядок согласования установит Правительство РФ.</p></details></div>
+</div>
+<div id="document-17" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553023/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменения в статью 2 Федерального закона</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Продлен срок переходного периода для обязательного подтверждения соответствия (сертификации) оружия в новых регионах Чтобы заменить разрешения, выданные органами Украины, ДНР и ЛНР, на хранение, ношение или использование оружия, сведения о котором отсутствуют в Государственном кадастре гражданского и служебного оружия и патронов к нему либо в Едином реестре выданных сертификатов соответствия и зарегистрированных деклараций о соответствии, необходимо подтвердить его соответствие требованиям статьи 7 Закона &quot;Об оружии&quot;. Теперь до 1 января 2029 года (ранее - до 1 января 2027 года) для этого не требуется заключение МВД России о соответствии криминалистическим требованиям, предусмотренным статьями 3 и 4 этого Закона. Настоящий Закон вступает в силу со дня его официального опубликования.</p></details></div>
+</div>
+<div id="document-18" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_553059/">
+  <span class="ledger-date">от 28.12.26</span>
+  <span class="ledger-title">О внесении изменений в статьи 1 и 8 Федерального закона</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>С 1 января 2028 года вступает в силу закон об электронном паспорте на гражданское и служебное оружие и патроны к нему Это цифровой документ со сведениями об отдельном изделии, партии или продукции серийного производства. Он будет оформляться в Государственном кадастре гражданского и служебного оружия и патронов к нему (далее - кадастр). Уточнено, что кадастр - это федеральная информационная система, которая собирает, обрабатывает, хранит и предоставляет данные об оружии и патронах, а также хранит подтверждающие их документы. В него входят, в том числе, реестр электронных паспортов и сведения об оружии и патронах. Поставщики информации будут передавать оператору кадастра актуальные и достоверные данные, включая сведения о продукции в производстве, и подтверждающие документы. Порядок и сроки передачи определит Правительство РФ.</p></details></div>
+</div>
+<div id="document-19" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552884/">
+  <span class="ledger-date">от 26.12.26</span>
+  <span class="ledger-title">О внесении изменений в постановление Правительства Российской Федерации от 15 мая 2008 г. N 370</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>С 1 января 2027 г. вносятся уточнения в процедуру предоставления участникам накопительно-ипотечной системы жилищного обеспечения военнослужащих целевых жилищных займов Установлено, что участник из числа военнослужащих Вооруженных Сил РФ, изъявивший желание получить целевой жилищный заем, за исключением участника - военнослужащего Вооруженных Сил, в отношении персональных данных которого действует законодательство РФ о защите сведений, составляющих государственную тайну, также вправе представить заявление о предоставлении целевого жилищного займа в уполномоченный орган через банк при условии наличия между банком и уполномоченным органом заключенного соглашения о взаимодействии. Перечень банков, с которыми уполномоченным органом заключены соглашения о взаимодействии, размещается на официальном сайте уполномоченного органа в сети &quot;Интернет&quot;. Банк направляет заявление в уполномоченный орган, который на основании сведений о накоплениях, учтенных на именном накопительном счете участника - военнослужащего Вооруженных Сил, и сведений, содержащихся в информационной системе уполномоченного органа, направляет банку информацию, подтверждающую право участника - военнослужащего Вооруженных Сил н</p></details></div>
+</div>
+<div id="document-20" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=451876">
+  <span class="ledger-date">от 23.12.26</span>
+  <span class="ledger-title">О внесении изменений в отдельные законы города Москвы</span>
+  <span class="ledger-src">КонсультантПлюс (Москва)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Внесены изменения в следующие законы г. Москвы: - от 19 декабря 2007 года N 49; - от 26 декабря 2007 года N 53; - от 27 января 2010 года N 2. В Реестр собственности города Москвы внесены сведения о сделках (контрагенты, сроки договоров) и о фактическом использовании объектов. В перечень учета включены объекты жилищного фонда, объекты интеллектуальной собственности (исключительное право города) и акции/доли города в обществах. Правительство Москвы определяет профильный исполнительный орган и само устанавливает порядок учета и ведения Реестра. Внесены и иные терминологические изменения и правки.</p></details></div>
+</div>
+<div id="document-21" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/cons/cgi/online.cgi?req=doc;base=MLAW;n=451877">
+  <span class="ledger-date">от 23.12.26</span>
+  <span class="ledger-title">О внесении изменений в статью 4 Закона города Москвы от 1 ноября 2006 года N 54</span>
+  <span class="ledger-src">КонсультантПлюс (Москва)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Внесены изменения в Закон г. Москвы от 01.11.2006 N 54. Утверждено, что размер стандарта максимально допустимой доли расходов граждан на оплату жилого помещения и коммунальных услуг в совокупном доходе семьи устанавливается Правительством Москвы в соответствии с требованиями федерального законодательства. Соответствующие изменения внесены в Закон г. Москвы от 27 января 2010 года N 2. Уточнено, что Правительство Москвы вправе устанавливать особенности порядка предоставления субсидий на оплату жилого помещения и коммунальных услуг в части учета наличия у гражданина и членов его семьи движимого, недвижимого имущества, а также иные критерии определения права на указанную субсидию и ее размера. Изменения вступают в силу с 01.01.2027.</p></details></div>
+</div>
+<div id="document-22" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552949/">
+  <span class="ledger-date">от 23.12.26</span>
+  <span class="ledger-title">О применении дифференцированных тарифов</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Дополнены разъяснения об установлении цен на электрическую энергию (мощность) для населения на 2027 год В частности, для случаев выхода на прямой договор правообладателей садовых участков, на которых расположены жилые и садовые дома, в отношении которых предоставлены документы о постановке дома на государственный кадастровый учет и выписка из ЕГРН, подтверждающая статус дома, предусмотрены следующие возможности: для правообладателей садовых домов применяется цена (тариф), утвержденная для СНТ/ОНТ; для правообладателей жилых домов применяется минимальная цена (тариф) из цены (тарифа), утвержденной для СНТ/ОНТ, и цены (тарифа), которая подлежит применению для населения, проживающего в жилых домах, в зависимости от характеристик дома и его территориального расположения. Это правило действует независимо от того, есть ли в доме электроотопление и подключение к центральному газо- и теплоснабжению. Данные положения вступают в силу с момента вступления в силу постановления Правительства РФ от 27.11.2026 N 1602.</p></details></div>
+</div>
+<div id="document-23" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552987/">
+  <span class="ledger-date">от 18.12.26</span>
+  <span class="ledger-title">О внесении изменений в Перечень индикаторов риска нарушения обязательных требований при осуществлении Федеральной службой государственной регистрации, кадастра и картографии и ее территориальными органами федерального государственного земельного контроля (надзора), утвержденный приказом Федеральной службы государственной регистрации, кадастра и картографии от 9 июля 2021 г. N П/0303</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Дополнен перечень индикаторов риска нарушения обязательных требований при осуществлении Росреестром федерального государственного земельного контроля (надзора) Такими индикаторами являются, в том числе: наличие более семи лет в ЕГРН сведений о правах на объект незавершенного строительства, находящийся на принадлежащем контролируемому лицу садовом земельном участке либо на расположенном в границах населенного пункта земельном участке, правовой режим которого предусматривает строительство и размещение зданий, сооружений; наличие у Росреестра содержащейся в рекламе и на вывесках информации об осуществлении производственной деятельности на принадлежащем контролируемому лицу земельном участке, предназначенном для индивидуального жилищного строительства.</p></details></div>
+</div>
+<div id="document-24" class="ledger-item">
+<a class="ledger-row" href="https://www.consultant.ru/document/cons_doc_LAW_552988/">
+  <span class="ledger-date">от 8.12.26</span>
+  <span class="ledger-title">О внесении изменений в перечень индикаторов риска нарушения обязательных требований, используемых Федеральной службой государственной регистрации, кадастра и картографии и ее территориальными органами при осуществлении федерального государственного контроля (надзора) в области геодезии и картографии, утвержденный приказом Федеральной службы государственной регистрации, кадастра и картографии от 15 ноября 2021 г. N П/0519</span>
+  <span class="ledger-src">КонсультантПлюс (РФ)</span>
+</a>
+<div class="ledger-annotation annotation-wrap"><details class="long-annotation" open><summary><span class="when-open">Свернуть аннотацию</span><span class="when-closed">Читать аннотацию</span></summary><p>Дополнен перечень индикаторов риска нарушения обязательных требований, используемых Росреестром при осуществлении федерального государственного контроля (надзора) в области геодезии и картографии К таким индикаторам относится, в том числе: выявление в техническом отчете о создании геодезической сети специального назначения, составленном контролируемым лицом, сведений о работнике контролируемого лица, необходимом для выполнения работ, составляющих геодезическую и картографическую деятельность и подлежащих лицензированию, который не был заявлен как работник такого контролируемого лица, выполняющий работы, при получении контролируемым лицом лицензии, внесении изменений в реестр лицензий или при периодическом подтверждении соответствия лицензионным требованиям; выявление по результатам анализа данных дистанционного зондирования Земли, в том числе из космоса, несоответствия фактического состояния пункта государственной геодезической сети, государственной нивелирной сети, государственной гравиметрической сети или геодезической сети специального назначения, центр которого размещен в границах земельного участка или в конструктивном элементе здания (строения, сооружения), принадлежащего кон</p></details></div>
+</div></div>
+</section>
+<section class="group" id="nspd">
+<div class="group-head"><h2>НСПД — изменения федерального законодательства</h2></div>
+<div class="ledger" style="padding:16px 20px;line-height:1.55">
+<p><strong>НСПД: новых значимых изменений не выявлено с 29.12.2026 по доступным материалам; проверка неполная.</strong></p>
+<p>Проект № 1336438-8 (Правительство РФ; опубликован 09.09.2026) касается планирования картографических работ и взаимодействия Росреестра, Роскадастра и регионов. Подтверждено первое чтение 11.11.2026 и поручение подготовить проект ко второму чтению; новые поправки и текущая стадия не проверены, поскольку официальная карточка СОЗД не открылась. <a href="https://sozd.duma.gov.ru/bill/1336438-8">Официальная карточка</a>; <a href="https://docs.cntd.ru/document/1321325733">текст постановления о первом чтении</a>.</p>
+<p>Проект № 34171-9 (Правительство РФ) потенциально затрагивает городские информационные системы через правила использования пространственных данных. Текущую редакцию и стадию официально проверить не удалось; доступное вторичное изложение указывает на ограничения для данных, полученных с нарушением установленного порядка, и исключение для некоторых государственных и муниципальных ИС. Это не подтверждает, что АИС «Цифровой двойник» автоматически выведена из всех ограничений: значимы источник, правовое основание получения и дальнейшее использование каждого слоя. <a href="https://sozd.duma.gov.ru/bill/34171-9">Официальная карточка</a>; <a href="https://vrazrez.news/en/news/vra-2026-0148/">доступное вторичное изложение</a>.</p>
+<p>Сообщение О.А. Скуфинского о подготовке отдельного проекта, вводящего всеобщую обязательность НСПД, по проверенным материалам не удалось связать с конкретным проектом. Прямые карточки СОЗД и сайт Росреестра недоступны; целевой просмотр pravo.gov.ru не завершён. Поэтому отсутствие изменений по этим каналам не утверждается.</p>
+<p><strong>Действие ДИТ:</strong> сейчас поправки в московские НПА не обоснованы. Приоритет — проверить основания получения и использования пространственных слоёв в городских ГИС и отслеживать официальные редакции обоих законопроектов; конкретные замечания направлять после сверки текста и стадии.</p>
+</div></section>
+<div class="footer">
+<div>Источники: regulation.gov.ru, duma.mos.ru, publication.pravo.gov.ru, sozd.duma.gov.ru, government.ru. mos.ru проверяется отдельно, вручную.</div>
+</div>
+</div>
+<script>
+    (() => {
+      const button = document.getElementById('compact-toggle');
+      const notes = [...document.querySelectorAll('details.long-annotation')];
+      if (!button || !notes.length) { if (button) button.hidden = true; return; }
+      function sync() {
+        button.setAttribute('aria-pressed', String(notes.every(note => !note.open)));
+      }
+      button.addEventListener('click', () => {
+        const collapse = notes.some(note => note.open);
+        notes.forEach(note => { note.open = !collapse; });
+        sync();
+      });
+      notes.forEach(note => note.addEventListener('toggle', sync));
+    })();
+    </script>
